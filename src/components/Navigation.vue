@@ -100,7 +100,7 @@ const scrollToTopIfHome = (href: string) => {
     <div
       v-if="menuOpen"
       @click="menuOpen = false"
-      class="lg:hidden fixed inset-0 bg-black/70 backdrop-blur-sm pointer-events-auto animate-fadeIn"
+      class="lg:hidden fixed inset-0 bg-black/45 backdrop-blur-[3px] pointer-events-auto animate-fadeIn"
     ></div>
 
     <!-- Top laser reading progress bar -->

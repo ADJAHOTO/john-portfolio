@@ -22,6 +22,7 @@ const strokeDashoffset = computed(
 let rafId = 0
 
 onMounted(() => {
+  window.scrollTo(0, 0)
   document.body.style.overflow = 'hidden'
   const duration = 2000 // 2.0s smooth counter 0 -> 100
   const start = performance.now()
