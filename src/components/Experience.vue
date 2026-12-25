@@ -60,18 +60,18 @@ const educationAndCerts = computed(() => [
   <section
     ref="sectionRef"
     id="parcours"
-    class="py-28 px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div class="max-w-[1536px] mx-auto w-full relative z-10">
       <!-- Header -->
-      <div class="mb-16" data-reveal="up">
+      <div class="mb-12 sm:mb-16" data-reveal="up">
         <div class="inline-flex items-center gap-2.5 mb-3">
           <span class="w-6 h-[2px] bg-primary"></span>
           <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
             {{ t.experience.title }}
           </span>
         </div>
-        <h2 class="font-heading font-bold text-4xl md:text-5xl text-on-surface">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-on-surface leading-tight">
           {{
             lang === 'fr'
               ? 'Ma formation et mon expérience professionnelle'
@@ -86,12 +86,12 @@ const educationAndCerts = computed(() => [
         <div
           data-reveal="up"
           data-delay="1"
-          class="card-bg border border-surface rounded-3xl p-7 md:p-10 shadow-xl"
+          class="card-bg border border-surface rounded-3xl p-5 sm:p-7 md:p-10 shadow-xl"
         >
-          <div class="flex items-center justify-between pb-6 mb-8 border-b border-surface">
-            <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-surface">
+            <div class="flex items-center gap-3.5 sm:gap-4">
               <div
-                class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center text-xl shadow-lg shadow-primary/30"
+                class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-primary text-white flex items-center justify-center text-lg sm:text-xl shadow-lg shadow-primary/30"
               >
                 🎓
               </div>
@@ -99,7 +99,7 @@ const educationAndCerts = computed(() => [
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                   // ACADEMIC & CREDENTIALS
                 </span>
-                <h3 class="font-heading font-bold text-2xl text-on-surface">
+                <h3 class="font-heading font-bold text-xl sm:text-2xl text-on-surface">
                   {{ lang === 'fr' ? 'Formation & Certifications' : 'Education & Certifications' }}
                 </h3>
               </div>
@@ -154,11 +154,11 @@ const educationAndCerts = computed(() => [
         <div
           data-reveal="up"
           data-delay="2"
-          class="card-bg border border-surface rounded-3xl p-7 md:p-10 shadow-xl"
+          class="card-bg border border-surface rounded-3xl p-5 sm:p-7 md:p-10 shadow-xl"
         >
-          <div class="flex items-center gap-4 pb-6 mb-8 border-b border-surface">
+          <div class="flex items-center gap-3.5 sm:gap-4 pb-6 mb-8 border-b border-surface">
             <div
-              class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center text-xl shadow-lg shadow-primary/30"
+              class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-primary text-white flex items-center justify-center text-lg sm:text-xl shadow-lg shadow-primary/30"
             >
               💼
             </div>
@@ -166,7 +166,7 @@ const educationAndCerts = computed(() => [
               <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                 // CAREER.TIMELINE
               </span>
-              <h3 class="font-heading font-bold text-2xl text-on-surface">
+              <h3 class="font-heading font-bold text-xl sm:text-2xl text-on-surface">
                 {{ lang === 'fr' ? 'Expérience professionnelle' : 'Professional Experience' }}
               </h3>
             </div>

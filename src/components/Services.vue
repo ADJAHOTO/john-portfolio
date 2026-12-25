@@ -46,7 +46,7 @@ const blueprints = [
   <section
     ref="sectionRef"
     id="services"
-    class="py-28 px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div class="absolute inset-0 cyber-grid opacity-50 pointer-events-none"></div>
 
@@ -60,7 +60,7 @@ const blueprints = [
               {{ t.services.badge }}
             </span>
           </div>
-          <h2 class="font-heading font-bold text-4xl md:text-5xl text-on-surface leading-tight">
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-on-surface leading-tight">
             {{ t.services.title }}
           </h2>
         </div>
@@ -87,16 +87,16 @@ const blueprints = [
             "
           >
           <!-- Top Bar (Always visible) -->
-          <div class="px-6 md:px-10 py-6 md:py-7 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-5 md:gap-8 min-w-0">
+          <div class="px-5 sm:px-6 md:px-10 py-5 sm:py-6 md:py-7 flex items-center justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3.5 sm:gap-5 md:gap-8 min-w-0">
               <span
-                class="font-mono text-sm md:text-base font-bold tracking-wider shrink-0"
+                class="font-mono text-xs sm:text-sm md:text-base font-bold tracking-wider shrink-0"
                 :class="activeIndex === Number(idx) ? 'text-primary' : 'text-on-muted'"
               >
                 {{ service.num }}.
               </span>
               <h3
-                class="font-heading font-bold text-xl md:text-2xl lg:text-3xl truncate transition-colors"
+                class="font-heading font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug transition-colors"
                 :class="activeIndex === Number(idx) ? 'text-white' : 'text-on-surface'"
               >
                 {{ service.title }}
@@ -116,7 +116,7 @@ const blueprints = [
               </span>
 
               <span
-                class="w-11 h-11 rounded-full flex items-center justify-center text-base font-bold transition-all duration-400"
+                class="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-sm sm:text-base font-bold transition-all duration-400"
                 :class="
                   activeIndex === Number(idx)
                     ? 'bg-primary text-white rotate-45 shadow-lg shadow-primary/40'
@@ -131,7 +131,7 @@ const blueprints = [
           <!-- Expanded Futuristic Content -->
           <div
             v-show="activeIndex === Number(idx)"
-            class="px-6 md:px-10 pb-8 md:pb-10 pt-2 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fadeIn"
+            class="px-5 sm:px-6 md:px-10 pb-6 sm:pb-8 md:pb-10 pt-4 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center animate-fadeIn"
           >
             <!-- Left description & deliverable pills -->
             <div class="lg:col-span-7 space-y-6">
@@ -184,7 +184,7 @@ const blueprints = [
                 </div>
 
                 <!-- Connected Architecture Nodes -->
-                <div class="grid grid-cols-4 gap-2 pt-3 border-t border-white/10">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-white/10">
                   <div
                     v-for="node in blueprints[Number(idx)]?.nodes"
                     :key="node"

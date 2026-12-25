@@ -60,7 +60,7 @@ onUnmounted(() => {
 <template>
   <div
     v-if="!isHidden"
-    class="preloader-curtain fixed inset-0 z-[10000] flex flex-col justify-between bg-[#050505] text-white select-none overflow-hidden"
+    class="preloader-curtain fixed inset-0 min-h-[100dvh] z-[10000] flex flex-col justify-between bg-[#050505] text-white select-none overflow-hidden"
     :class="{ 'is-exiting': isExiting }"
   >
     <!-- Subtle cyber grid & red radial glow -->
@@ -158,8 +158,8 @@ onUnmounted(() => {
     </div>
 
     <!-- Bottom HUD bar -->
-    <div class="relative z-10 px-6 md:px-12 pb-6 md:pb-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 text-[10px] md:text-xs font-mono uppercase tracking-[0.22em] text-white/45">
+    <div class="relative z-10 px-5 sm:px-6 md:px-12 pb-5 sm:pb-6 md:pb-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-center sm:text-left text-[9.5px] sm:text-[10px] md:text-xs font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/45">
         <span>{{ t.preloader.role }}</span>
         <span>{{ t.preloader.location }} — © 2026</span>
       </div>

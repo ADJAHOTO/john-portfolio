@@ -70,7 +70,7 @@ const projects = computed(() => [
   <section
     ref="sectionRef"
     id="projets"
-    class="py-28 px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div
       class="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none"
@@ -90,7 +90,7 @@ const projects = computed(() => [
               {{ t.projects.title }}
             </span>
           </div>
-          <h2 class="font-heading font-bold text-4xl md:text-5xl text-on-surface">
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-on-surface">
             {{ t.projects.subtitle }}
           </h2>
         </div>
@@ -106,7 +106,7 @@ const projects = computed(() => [
           :key="project.title"
           data-reveal="up"
           :data-delay="i + 1"
-          class="case-card group card-bg border border-surface rounded-3xl p-6 md:p-8 lg:p-10 transition-all duration-500 hover:border-primary/35"
+          class="case-card group card-bg border border-surface rounded-3xl p-5 sm:p-6 md:p-8 lg:p-10 transition-all duration-500 hover:border-primary/35"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Browser Mockup Image (7 cols, alternates side on desktop) -->
@@ -124,7 +124,7 @@ const projects = computed(() => [
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                 </div>
-                <span class="font-mono text-[10px] text-white/50 tracking-wider truncate max-w-[220px]">
+                <span class="font-mono text-[10px] text-white/50 tracking-wider truncate max-w-[140px] sm:max-w-[220px]">
                   https://{{ project.domain }}
                 </span>
                 <span class="font-mono text-[10px] text-primary">LIVE ↗</span>
@@ -195,12 +195,12 @@ const projects = computed(() => [
                 </p>
 
                 <!-- Structured Metadata Grid (like primael.info case studies) -->
-                <div class="grid grid-cols-3 gap-3 py-4 px-4 rounded-2xl bg-surface-2/70 border border-surface mb-6">
-                  <div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 py-3.5 sm:py-4 px-4 rounded-2xl bg-surface-2/70 border border-surface mb-6">
+                  <div class="col-span-2 sm:col-span-1">
                     <div class="font-mono text-[9px] uppercase tracking-widest text-on-muted">
                       {{ lang === 'fr' ? 'CONTEXTE' : 'CONTEXT' }}
                     </div>
-                    <div class="text-xs font-heading font-bold text-on-surface mt-0.5 truncate">
+                    <div class="text-xs font-heading font-bold text-on-surface mt-0.5 sm:truncate">
                       {{ project.client }}
                     </div>
                   </div>
@@ -242,7 +242,7 @@ const projects = computed(() => [
       <div class="mt-16 flex justify-center" data-reveal="up" data-delay="4">
         <button
           @click="navigateToAllProjects"
-          class="cta-btn group relative futuristic-glass border font-semibold px-10 py-4 rounded-full transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 overflow-hidden cursor-pointer text-on-surface hover:border-primary/50"
+          class="cta-btn group relative futuristic-glass border font-semibold w-full sm:w-auto justify-center px-6 sm:px-10 py-3.5 sm:py-4 rounded-full transition-all duration-300 hover:-translate-y-1 flex items-center gap-3 overflow-hidden cursor-pointer text-on-surface hover:border-primary/50"
         >
           <span
             class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-full"

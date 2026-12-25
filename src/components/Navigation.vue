@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
 import { useI18n } from '../composables/useI18n'
@@ -51,6 +51,13 @@ onMounted(() => {
   setTimeout(onScroll, 100)
 })
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
+
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
 
 // Order matches page flow: Accueil -> Services -> À Propos -> Projets -> Compétences -> Parcours -> Certifications
 const links = computed(() => [
@@ -242,7 +249,7 @@ const scrollToTopIfHome = (href: string) => {
     <!-- Floating Mobile Dropdown Card -->
     <div
       v-if="menuOpen"
-      class="lg:hidden pointer-events-auto nav-pill max-w-[1340px] mx-auto mt-2.5 rounded-3xl py-5 px-6 flex flex-col gap-2 animate-fadeIn"
+      class="lg:hidden pointer-events-auto nav-pill max-w-[1340px] mx-auto mt-2.5 rounded-3xl py-4 px-5 flex flex-col gap-1.5 animate-fadeIn max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
     >
       <router-link
         v-for="link in links"

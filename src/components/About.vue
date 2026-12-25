@@ -12,7 +12,7 @@ const { lang, t } = useI18n()
   <section
     ref="sectionRef"
     id="a-propos"
-    class="py-28 px-6 lg:px-12 bg-surface-2 relative overflow-hidden"
+    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden"
   >
     <div class="max-w-[1536px] mx-auto w-full relative z-10">
       <!-- Header -->
@@ -23,7 +23,7 @@ const { lang, t } = useI18n()
             {{ t.about.title }}
           </span>
         </div>
-        <h2 class="font-heading font-bold text-4xl md:text-5xl text-on-surface">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-on-surface">
           {{ t.about.subtitle }}
         </h2>
       </div>
@@ -34,7 +34,7 @@ const { lang, t } = useI18n()
         <div
           data-reveal="up"
           data-delay="1"
-          class="lg:col-span-8 card-bg border border-surface rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden flex flex-col justify-between"
+          class="lg:col-span-8 card-bg border border-surface rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl relative overflow-hidden flex flex-col justify-between"
         >
           <div
             class="absolute -top-16 -right-16 w-56 h-56 bg-primary rounded-full blur-[120px] opacity-10 pointer-events-none"
@@ -46,7 +46,7 @@ const { lang, t } = useI18n()
             </div>
 
             <p
-              class="text-xl md:text-2xl text-on-surface font-heading font-semibold leading-snug mb-8 border-l-4 border-primary pl-6 py-1"
+              class="text-lg sm:text-xl md:text-2xl text-on-surface font-heading font-semibold leading-snug mb-7 sm:mb-8 border-l-4 border-primary pl-4 sm:pl-6 py-1"
             >
               {{ t.about.description }}
             </p>
@@ -76,7 +76,7 @@ const { lang, t } = useI18n()
 
             <a
               href="mailto:jeanbenissea@gmail.com"
-              class="font-mono text-xs text-on-muted hover:text-primary transition-colors"
+              class="font-mono text-xs text-on-muted hover:text-primary transition-colors break-all"
             >
               jeanbenissea@gmail.com ↗
             </a>

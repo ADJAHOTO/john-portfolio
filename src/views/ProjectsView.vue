@@ -129,7 +129,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="min-h-screen pt-32 pb-24 px-6 lg:px-12 bg-surface relative overflow-hidden">
+  <main class="min-h-screen pt-24 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden">
 
     <!-- Particules de fond -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -146,7 +146,7 @@ onMounted(() => {
     <div class="max-w-[1536px] mx-auto w-full relative z-10">
 
       <!-- Header animé -->
-      <div class="flex flex-col gap-4 mb-16">
+      <div class="flex flex-col gap-4 mb-12 sm:mb-16">
 
         <!-- Bouton retour -->
         <button
@@ -164,7 +164,7 @@ onMounted(() => {
           <span class="text-primary text-sm font-semibold uppercase tracking-wider">
             {{ t.projects.title }}
           </span>
-          <h1 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mt-2 text-on-surface leading-tight">
+          <h1 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2 text-on-surface leading-tight">
             {{ lang === 'fr' ? 'Tous mes projets' : 'All my projects' }}
           </h1>
           <!-- Ligne décorative -->
@@ -288,7 +288,7 @@ onMounted(() => {
               </div>
 
               <!-- Contenu -->
-              <div class="p-6">
+              <div class="p-5 sm:p-6">
                 <span class="text-primary text-xs font-semibold uppercase tracking-wider">{{ project.category }}</span>
                 <h3 class="font-heading font-bold text-xl text-on-surface mt-2 mb-3 group-hover:text-primary transition-colors duration-300">
                   {{ project.title }}

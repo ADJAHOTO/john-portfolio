@@ -85,13 +85,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <section ref="sectionRef" id="competences" class="py-24 px-6 lg:px-12 bg-surface-2 overflow-hidden">
+  <section ref="sectionRef" id="competences" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-12 bg-surface-2 overflow-hidden">
     <div class="max-w-[1536px] mx-auto w-full">
 
       <!-- Header -->
-      <div class="mb-16" data-reveal="up">
+      <div class="mb-12 sm:mb-16" data-reveal="up">
         <span class="text-primary text-sm font-semibold uppercase tracking-wider">{{ t.skills.title }}</span>
-        <h2 class="font-heading font-bold text-4xl md:text-5xl mt-2 text-on-surface">{{ t.skills.subtitle }}</h2>
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl mt-2 text-on-surface">{{ t.skills.subtitle }}</h2>
         <p class="text-on-muted mt-4 max-w-lg text-sm leading-relaxed">{{ t.skills.description }}</p>
         <!-- Ligne décorative animée -->
         <div class="mt-6 h-0.5 w-16 bg-gradient-to-r from-primary to-transparent rounded-full" style="animation: lineGrow 1.2s cubic-bezier(0.16,1,0.3,1) both 0.4s;"></div>
@@ -102,8 +102,8 @@ onMounted(() => {
         <!-- Rangée 1 → gauche -->
         <div class="marquee-wrapper relative overflow-hidden mb-4 group">
           <!-- Dégradés latéraux pour effet fade -->
-          <div class="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style="background: linear-gradient(to right, var(--bg-fade, #111) 0%, transparent 100%);"></div>
-          <div class="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style="background: linear-gradient(to left, var(--bg-fade, #111) 0%, transparent 100%);"></div>
+          <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-24 z-10 pointer-events-none" style="background: linear-gradient(to right, var(--bg-fade, #111) 0%, transparent 100%);"></div>
+          <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-24 z-10 pointer-events-none" style="background: linear-gradient(to left, var(--bg-fade, #111) 0%, transparent 100%);"></div>
 
           <div class="marquee-track marquee-track-left py-2">
             <!-- Dupliqué pour le loop infini -->
@@ -127,8 +127,8 @@ onMounted(() => {
 
         <!-- Rangée 2 ← droite (direction inverse) -->
         <div class="marquee-wrapper relative overflow-hidden group">
-          <div class="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style="background: linear-gradient(to right, var(--bg-fade, #111) 0%, transparent 100%);"></div>
-          <div class="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style="background: linear-gradient(to left, var(--bg-fade, #111) 0%, transparent 100%);"></div>
+          <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-24 z-10 pointer-events-none" style="background: linear-gradient(to right, var(--bg-fade, #111) 0%, transparent 100%);"></div>
+          <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-24 z-10 pointer-events-none" style="background: linear-gradient(to left, var(--bg-fade, #111) 0%, transparent 100%);"></div>
 
           <div class="marquee-track marquee-track-right py-2">
             <div v-for="n in 2" :key="'r2-' + n" class="flex gap-3 mr-3">
@@ -156,7 +156,7 @@ onMounted(() => {
           :key="group.title"
           data-reveal="up"
           :data-delay="gi + 1"
-          class="skill-group-card card-bg border rounded-2xl p-8 relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-primary/8 hover:-translate-y-2"
+          class="skill-group-card card-bg border rounded-2xl p-6 sm:p-8 relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-primary/8 hover:-translate-y-2"
         >
           <!-- Fond dégradé subtil propre à chaque groupe -->
           <div :class="`absolute inset-0 bg-gradient-to-br ${group.color} pointer-events-none rounded-2xl opacity-40`"></div>

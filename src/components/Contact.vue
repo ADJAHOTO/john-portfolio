@@ -37,11 +37,11 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <section ref="sectionRef" id="contact" class="py-24 px-6 lg:px-12 bg-surface-2 relative overflow-hidden">
+  <section ref="sectionRef" id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden">
     <div class="absolute inset-0 contact-gradient pointer-events-none"></div>
 
     <div class="max-w-[1536px] w-full mx-auto relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
         <!-- Left: Text content -->
         <div class="flex flex-col">
           <div
@@ -58,54 +58,55 @@ const handleSubmit = async () => {
           <h2
             data-reveal="up"
             data-delay="1"
-            class="font-heading font-bold text-4xl md:text-6xl text-on-surface leading-tight mb-8"
+            class="font-heading font-bold text-3xl sm:text-4xl md:text-6xl text-on-surface leading-tight mb-7 sm:mb-8"
           >
             {{ t.contact.title }}<br />
             <span class="text-primary">{{ t.contact.subtitle }}</span>
           </h2>
 
-          <div class="space-y-6 mb-12">
+          <div class="space-y-4 sm:space-y-6 mb-10 sm:mb-12">
             <a
               data-reveal="up"
               data-delay="2"
               href="mailto:jeanbenissea@gmail.com"
-              class="group flex items-center gap-4 text-lg md:text-xl font-semibold text-on-surface hover:text-primary transition-colors"
+              class="group flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg md:text-xl font-semibold text-on-surface hover:text-primary transition-colors break-all"
             >
               <span
-                class="icon-circle w-12 h-12 rounded-full border border-surface flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/30 transition-all"
+                class="icon-circle w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-surface flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/30 transition-all"
                 >✉</span
               >
-              jeanbenissea@gmail.com
+              <span>jeanbenissea@gmail.com</span>
             </a>
             <a
               data-reveal="up"
               data-delay="3"
               href="tel:+2290167152424"
-              class="group flex items-center gap-4 text-lg md:text-xl font-semibold text-on-surface hover:text-primary transition-colors"
+              class="group flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg md:text-xl font-semibold text-on-surface hover:text-primary transition-colors"
             >
               <span
-                class="icon-circle w-12 h-12 rounded-full border border-surface flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/30 transition-all"
+                class="icon-circle w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-surface flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/30 transition-all"
                 >📱</span
               >
-              +229 01 67 15 24 24
+              <span>+229 01 67 15 24 24</span>
             </a>
             <a
               data-reveal="up"
               data-delay="4"
               href="https://wa.me/2290167152424"
               target="_blank"
-              class="group flex items-center gap-4 text-lg md:text-xl font-semibold text-on-surface hover:text-[#25D366] transition-colors"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3.5 sm:gap-4 text-base sm:text-lg md:text-xl font-semibold text-on-surface hover:text-[#25D366] transition-colors"
             >
               <span
-                class="icon-circle w-12 h-12 rounded-full border border-surface flex items-center justify-center group-hover:bg-[#25D366]/10 group-hover:border-[#25D366]/30 transition-all"
+                class="icon-circle w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-surface flex items-center justify-center group-hover:bg-[#25D366]/10 group-hover:border-[#25D366]/30 transition-all"
                 >🟢</span
               >
-              {{ t.contact.whatsapp }}
+              <span>{{ t.contact.whatsapp }}</span>
             </a>
           </div>
 
           <div
-            class="mt-auto pt-10 border-t border-surface/50 grid grid-cols-2 gap-8"
+            class="mt-auto pt-8 sm:pt-10 border-t border-surface/50 grid grid-cols-2 gap-6 sm:gap-8"
             data-reveal="up"
             data-delay="4"
           >
@@ -145,7 +146,7 @@ const handleSubmit = async () => {
 
         <!-- Right: Contact Form -->
         <div
-          class="card-bg border border-surface rounded-3xl p-8 md:p-12 shadow-2xl relative"
+          class="card-bg border border-surface rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl relative"
           data-reveal="right"
           data-delay="2"
         >

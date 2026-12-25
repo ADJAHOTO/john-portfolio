@@ -6,7 +6,7 @@ const { lang, t } = useI18n()
 </script>
 
 <template>
-  <section class="min-h-screen flex items-center relative overflow-hidden bg-surface pt-28 pb-20">
+  <section class="min-h-screen flex items-center relative overflow-hidden bg-surface pt-24 sm:pt-28 pb-16 sm:pb-20">
     <!-- Futuristic architectural cyber-grid + radial glows -->
     <div class="absolute inset-0 cyber-grid cyber-grid-mask pointer-events-none"></div>
     <div class="absolute inset-0 hero-gradient-1 pointer-events-none"></div>
@@ -17,7 +17,7 @@ const { lang, t } = useI18n()
       class="absolute top-1/4 right-1/4 w-[420px] h-[420px] rounded-full pointer-events-none blur-[130px] opacity-20 bg-primary"
     ></div>
 
-    <div class="max-w-[1536px] mx-auto px-6 w-full lg:px-12 relative z-10">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-6 w-full lg:px-12 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- Left column (7/12) -->
         <div class="lg:col-span-7">
@@ -42,11 +42,11 @@ const { lang, t } = useI18n()
 
           <!-- Monumental Futuristic Name -->
           <div class="relative mb-6 animate-fadeInUp delay-2">
-            <p class="font-mono text-xs uppercase tracking-[0.3em] text-on-muted mb-3">
+            <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] text-on-muted mb-3">
               {{ lang === 'fr' ? '// INGÉNIEUR LOGICIEL & CRÉATEUR DIGITAL' : '// SOFTWARE ENGINEER & DIGITAL BUILDER' }}
             </p>
             <h1
-              class="font-heading font-extrabold text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] tracking-tight text-on-surface"
+              class="font-heading font-extrabold text-[2.35rem] sm:text-6xl lg:text-[4.5rem] leading-[1.08] tracking-tight text-on-surface break-words"
             >
               {{ t.hero.greeting }}<br />
               <span class="text-gradient-futuristic">{{ t.hero.name }}</span>
@@ -61,10 +61,10 @@ const { lang, t } = useI18n()
           ></p>
 
           <!-- CTAs -->
-          <div class="animate-fadeInUp delay-4 flex flex-wrap items-center gap-4">
+          <div class="animate-fadeInUp delay-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <a
               href="#projets"
-              class="group relative bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 flex items-center gap-2.5"
+              class="group relative bg-primary hover:bg-primary/90 text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 flex items-center justify-center gap-2.5"
             >
               <span>{{ t.hero.viewProjects }}</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
@@ -72,7 +72,7 @@ const { lang, t } = useI18n()
 
             <a
               href="#contact"
-              class="futuristic-glass border font-semibold px-7 py-4 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 text-on-surface"
+              class="futuristic-glass border font-semibold px-6 sm:px-7 py-3.5 sm:py-4 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 text-on-surface text-center"
             >
               {{ t.hero.contactMe }}
             </a>
@@ -81,7 +81,7 @@ const { lang, t } = useI18n()
               :href="cvFile"
               download="CV_ADJAHOTO_Jean_Benisse.pdf"
               target="_blank"
-              class="group border border-primary/25 hover:border-primary text-primary px-6 py-4 rounded-full font-bold transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 hover:bg-primary/5"
+              class="group border border-primary/25 hover:border-primary text-primary px-6 py-3.5 sm:py-4 rounded-full font-bold transition-all duration-300 flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:bg-primary/5"
             >
               <span class="text-base group-hover:translate-y-0.5 transition-transform">⬇</span>
               <span class="text-sm">{{ t.hero.downloadCV }}</span>
@@ -156,7 +156,7 @@ const { lang, t } = useI18n()
 
             <!-- Main HUD Photo Frame -->
             <div
-              class="w-68 h-84 sm:w-76 sm:h-96 lg:w-84 lg:h-[430px] rounded-3xl overflow-hidden border border-surface shadow-2xl shadow-black/40 relative group"
+              class="w-[260px] h-[336px] sm:w-76 sm:h-96 lg:w-84 lg:h-[430px] mx-auto rounded-3xl overflow-hidden border border-surface shadow-2xl shadow-black/40 relative group"
             >
               <img
                 src="/me.jpeg"
@@ -200,7 +200,7 @@ const { lang, t } = useI18n()
 
             <!-- Floating Pill Bottom-Left: Stack -->
             <div
-              class="absolute -bottom-5 -left-4 sm:-left-8 futuristic-glass border rounded-2xl px-4 py-3 shadow-2xl animate-fadeInUp delay-5"
+              class="absolute -bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-left-8 w-max max-w-[90vw] futuristic-glass border rounded-2xl px-4 py-3 shadow-2xl animate-fadeInUp delay-5"
             >
               <p class="font-mono text-[9px] text-primary uppercase tracking-[0.2em] mb-0.5">
                 {{ t.hero.stack }} // CORE

@@ -155,7 +155,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="min-h-screen pt-32 pb-24 px-6 lg:px-12 bg-surface relative overflow-hidden">
+  <main class="min-h-screen pt-24 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden">
     <!-- Particules de fond -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden">
       <div class="particle particle-1"></div>
@@ -174,7 +174,7 @@ onUnmounted(() => {
 
     <div class="max-w-[1200px] mx-auto w-full relative z-10">
       <!-- Header animé -->
-      <div class="flex flex-col gap-4 mb-16">
+      <div class="flex flex-col gap-4 mb-12 sm:mb-16">
         <!-- Bouton retour -->
         <button
           @click="backHome"
@@ -194,7 +194,7 @@ onUnmounted(() => {
             {{ t.certifications.badge }}
           </span>
           <h1
-            class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mt-2 text-on-surface leading-tight"
+            class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-2 text-on-surface leading-tight"
           >
             {{ t.certifications.title }}
           </h1>
@@ -226,7 +226,7 @@ onUnmounted(() => {
             }}</span>
             <span class="text-on-muted text-sm">{{ t.certifications.countLabel }}</span>
           </div>
-          <div class="h-6 w-px bg-surface border-r border-surface"></div>
+          <div class="hidden sm:block h-6 w-px bg-surface border-r border-surface"></div>
           <div class="flex items-center gap-3">
             <span class="text-3xl font-heading font-bold text-on-surface">{{ totalCourses }}</span>
             <span class="text-on-muted text-sm">{{ t.certifications.totalCoursesLabel }}</span>
@@ -241,7 +241,7 @@ onUnmounted(() => {
           :key="cert.id"
           type="button"
           @click="openModal(cert)"
-          class="cert-card group text-left card-bg card-shimmer border border-surface rounded-2xl p-6 md:p-8 transition-all duration-400 cursor-pointer w-full"
+          class="cert-card group text-left card-bg card-shimmer border border-surface rounded-2xl p-5 sm:p-6 md:p-8 transition-all duration-400 cursor-pointer w-full"
           :class="pageReady ? 'animate-cardEntrance' : 'opacity-0'"
           :style="`animation-delay: ${0.28 + i * 0.1}s;`"
         >
@@ -336,17 +336,17 @@ onUnmounted(() => {
       <Transition name="modal">
         <div
           v-if="selectedCert"
-          class="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md"
+          class="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-2.5 sm:p-6 bg-black/75 backdrop-blur-md"
           @click.self="closeModal"
           role="dialog"
           aria-modal="true"
           :aria-label="selectedCert.title"
         >
           <div
-            class="modal-panel card-bg border border-surface rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl shadow-black/50"
+            class="modal-panel card-bg border border-surface rounded-3xl w-full max-w-3xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl shadow-black/50"
           >
             <!-- En-tête modale -->
-            <div class="p-6 md:p-8 border-b border-surface flex items-start justify-between gap-4">
+            <div class="p-5 sm:p-6 md:p-8 border-b border-surface flex items-start justify-between gap-3 sm:gap-4">
               <div>
                 <div class="flex flex-wrap items-center gap-2.5 mb-2">
                   <span
@@ -364,7 +364,7 @@ onUnmounted(() => {
                     <strong class="text-on-surface">{{ selectedCert.date }}</strong>
                   </span>
                 </div>
-                <h2 class="font-heading font-bold text-2xl md:text-3xl text-on-surface">
+                <h2 class="font-heading font-bold text-xl sm:text-2xl md:text-3xl text-on-surface leading-snug">
                   {{ selectedCert.title }}
                 </h2>
               </div>
@@ -380,7 +380,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Corps scrollable -->
-            <div class="p-6 md:p-8 overflow-y-auto space-y-8 flex-1">
+            <div class="p-5 sm:p-6 md:p-8 overflow-y-auto space-y-7 sm:space-y-8 flex-1">
               <!-- Présentation -->
               <div>
                 <h3
@@ -465,14 +465,14 @@ onUnmounted(() => {
 
             <!-- Pied de modale (liens PDF + Vérification Coursera) -->
             <div
-              class="p-5 md:px-8 border-t border-surface flex flex-wrap items-center justify-between gap-3 bg-surface/40"
+              class="p-4 sm:p-5 md:px-8 border-t border-surface flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 bg-surface/40"
             >
-              <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <a
                   :href="selectedCert.pdfUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 bg-primary hover:bg-primary/85 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
+                  class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/85 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
                 >
                   <span>📄</span>
                   {{ t.certifications.modal.viewPdf }}
@@ -481,7 +481,7 @@ onUnmounted(() => {
                   :href="selectedCert.verifyUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 btn-outline-theme border text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:border-primary hover:text-primary"
+                  class="inline-flex items-center justify-center gap-2 btn-outline-theme border text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:border-primary hover:text-primary"
                 >
                   {{ t.certifications.modal.verifyCoursera }} ↗
                 </a>
