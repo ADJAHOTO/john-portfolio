@@ -30,8 +30,8 @@ const projects = computed(() => [
     description: t.value.projects.items.ktalent.description,
     tags: ['Vue.js', 'Pinia', 'FastAPI', 'Tailwind CSS', 'TypeScript', 'PostgreSQL', 'Docker'],
     image: ktalentImage,
-    featured: true,
-    link: '#',
+    type: 'company' as const,
+    link: 'https://talent.kapitalhc.com',
   },
   {
     title: 'Osons',
@@ -39,7 +39,7 @@ const projects = computed(() => [
     description: t.value.projects.items.osons.description,
     tags: ['Vue.js', 'Pinia', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'Docker'],
     image: osonsImage,
-    featured: false,
+    type: 'company' as const,
     link: 'https://osonsbenin.org/',
   },
   {
@@ -48,7 +48,7 @@ const projects = computed(() => [
     description: t.value.projects.items.shopverse.description,
     tags: ['Next.js', 'Tailwind CSS', 'TypeScript, framer-motion'],
     image: shopverseImage,
-    featured: false,
+    type: 'personal' as const,
     link: 'https://benadjahoto-shop-modern.vercel.app/',
   },
 ])
@@ -82,8 +82,7 @@ const projects = computed(() => [
           target="_blank"
           data-reveal="up"
           :data-delay="i + 1"
-          class="project-card group card-bg card-shimmer border rounded-2xl overflow-hidden block cursor-pointer"
-          :class="project.featured ? 'border-primary shadow-[0_0_20px_rgba(227,27,35,0.3)]' : ''"
+          class="project-card group card-bg card-shimmer border border-surface rounded-2xl overflow-hidden block cursor-pointer"
         >
           <!-- Image zone -->
           <div class="aspect-video overflow-hidden relative">
@@ -94,12 +93,16 @@ const projects = computed(() => [
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-            <!-- Featured badge -->
+            <!-- Badge type de projet -->
             <span
-              v-if="project.featured"
-              class="absolute top-3 right-3 bg-primary text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg"
+              class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg backdrop-blur-md border"
+              :class="
+                project.type === 'company'
+                  ? 'bg-primary/90 text-white border-primary/40'
+                  : 'bg-black/65 text-white/95 border-white/20'
+              "
             >
-              {{ t.projects.status }}
+              {{ project.type === 'company' ? t.projects.types.company : t.projects.types.personal }}
             </span>
 
             <!-- Arrow reveal on hover -->

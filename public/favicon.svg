@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171717" />
+      <stop offset="100%" stop-color="#0a0a0a" />
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#E31B23" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#E31B23" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded dark container -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#262626" stroke-width="1.5" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#glow)" />
+
+  <!-- Subtle red corner accent matching Hero design -->
+  <path d="M 44 6 H 48 A 10 10 0 0 1 58 16 V 20" fill="none" stroke="#E31B23" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+
+  <!-- JB monogram + signature red dot -->
+  <g transform="translate(-0.5, 0)">
+    <!-- J -->
+    <path
+      d="M 21.5 19 V 39.5 C 21.5 43.6 18.7 46 15 46 C 12.3 46 10.4 44.6 9.6 42.6"
+      fill="none"
+      stroke="#FAFAFA"
+      stroke-width="5.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- B -->
+    <path
+      d="M 29.8 46 V 19 H 37.8 C 41.6 19 43.9 21.2 43.9 25.1 C 43.9 28.9 41.6 31.4 37.8 31.4 H 29.8 M 37.8 31.4 H 38.9 C 42.9 31.4 45.5 34 45.5 38.7 C 45.5 43.5 42.8 46 38.7 46 H 29.8"
+      fill="none"
+      stroke="#FAFAFA"
+      stroke-width="5.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Signature red dot -->
+    <circle cx="53.8" cy="45" r="3.6" fill="#E31B23" />
+  </g>
+</svg>

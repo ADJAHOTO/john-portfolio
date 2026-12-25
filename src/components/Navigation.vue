@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
 import { useI18n } from '../composables/useI18n'
 
+const route = useRoute()
 const { isDark, toggle } = useTheme()
 const { lang, t, toggleLang } = useI18n()
 const scrolled = ref(false)
@@ -50,10 +52,18 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 const links = computed(() => [
   { label: t.value.nav.about, href: '/#a-propos' },
   { label: t.value.nav.projects, href: '/#projets' },
+  { label: t.value.nav.certifications, href: '/certifications' },
   { label: t.value.nav.skills, href: '/#competences' },
   { label: t.value.nav.path, href: '/#parcours' },
   { label: t.value.nav.contact, href: '/#contact' },
 ])
+
+const isLinkActive = (href: string) => {
+  if (href.startsWith('/#')) {
+    return route.path === '/' && activeSection.value === href.split('#')[1]
+  }
+  return route.path === href
+}
 </script>
 
 <template>
@@ -75,14 +85,14 @@ const links = computed(() => [
           :to="link.href"
           class="text-sm transition-colors duration-300 font-medium relative"
           :class="[
-            activeSection === link.href.split('#')[1]
+            isLinkActive(link.href)
               ? 'text-primary'
               : 'text-on-muted hover:text-on-surface'
           ]"
         >
           {{ link.label }}
           <span
-            v-if="activeSection === link.href.split('#')[1]"
+            v-if="isLinkActive(link.href)"
             class="absolute -bottom-1 left-0 w-full h-[2px] bg-primary rounded-full"
           ></span>
         </router-link>
@@ -141,7 +151,7 @@ const links = computed(() => [
         @click="menuOpen = false"
         class="text-lg font-medium py-2 transition-colors duration-300"
         :class="[
-          activeSection === link.href.split('#')[1]
+          isLinkActive(link.href)
             ? 'text-primary'
             : 'text-on-muted hover:text-on-surface'
         ]"

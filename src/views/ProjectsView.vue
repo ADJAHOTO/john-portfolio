@@ -8,6 +8,8 @@ import shopverseImage from '../assets/Projects/shopverse.png'
 import taskflowImage from '../assets/Projects/taskflow.png'
 import beningastroImage from '../assets/Projects/beningastro.png'
 import linguaiaImage from '../assets/Projects/linguaai.png'
+import pharmafinderImage from '../assets/Projects/pharmafinder.png'
+import docTranslatorImage from '../assets/Projects/doctranslator.png'
 
 const router = useRouter()
 const { lang, t } = useI18n()
@@ -16,6 +18,10 @@ const backHome = () => {
   router.push('/')
 }
 
+type ProjectType = 'company' | 'personal'
+
+const activeFilter = ref<'all' | ProjectType>('all')
+
 const allProjects = computed(() => [
   {
     title: 'K-Talent',
@@ -23,7 +29,7 @@ const allProjects = computed(() => [
     description: t.value.projects.items.ktalent.description,
     tags: ['Vue.js', 'Pinia', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'Docker'],
     image: ktalentImage,
-    featured: true,
+    type: 'company' as ProjectType,
     link: 'https://talent.kapitalhc.com',
   },
   {
@@ -32,8 +38,26 @@ const allProjects = computed(() => [
     description: t.value.projects.items.osons.description,
     tags: ['Vue.js', 'Pinia', 'FastAPI', 'Tailwind CSS', 'PostgreSQL', 'Docker'],
     image: osonsImage,
-    featured: false,
+    type: 'company' as ProjectType,
     link: 'https://osonsbenin.org/',
+  },
+  {
+    title: 'PharmaFinder Bénin',
+    category: t.value.projects.items.pharmafinder.category,
+    description: t.value.projects.items.pharmafinder.description,
+    tags: ['React', 'TypeScript', 'Express', 'Tailwind CSS', 'PostgreSQL', 'Docker'],
+    image: pharmafinderImage,
+    type: 'personal' as ProjectType,
+    link: 'https://pharmafinder-benin.vercel.app/', // À remplacer par l'URL de production (ou le lien GitHub)
+  },
+  {
+    title: 'DocTranslator',
+    category: t.value.projects.items.docTranslator.category,
+    description: t.value.projects.items.docTranslator.description,
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Django', 'PostgreSQL'],
+    image: docTranslatorImage,
+    type: 'personal' as ProjectType,
+    link: '#', // À remplacer par l'URL de production une fois déployée
   },
   {
     title: 'ShopVerse',
@@ -41,7 +65,7 @@ const allProjects = computed(() => [
     description: t.value.projects.items.shopverse.description,
     tags: ['Vue.js', 'Pinia', 'FastAPI', 'Tailwind CSS', 'PostgreSQL', 'Docker'],
     image: shopverseImage,
-    featured: false,
+    type: 'personal' as ProjectType,
     link: 'https://benadjahoto-shop-modern.vercel.app/',
   },
   {
@@ -50,7 +74,7 @@ const allProjects = computed(() => [
     description: t.value.projects.items.linguaia.description,
     tags: ['Next.js', 'Firebase', 'Tailwindcss', 'TypeScript', 'OpenAI'],
     image: linguaiaImage,
-    featured: false,
+    type: 'personal' as ProjectType,
     link: '#',
   },
   {
@@ -59,7 +83,7 @@ const allProjects = computed(() => [
     description: t.value.projects.items.taskflow.description,
     tags: ['Vue.js', 'Tailwind', 'CoinGecko API'],
     image: taskflowImage,
-    featured: false,
+    type: 'personal' as ProjectType,
     link: 'https://taskflow-peach-alpha.vercel.app/',
   },
   {
@@ -68,10 +92,32 @@ const allProjects = computed(() => [
     description: t.value.projects.items.beningastro.description,
     tags: ['Vue.js', 'Tailwind', 'CoinGecko API'],
     image: beningastroImage,
-    featured: false,
+    type: 'personal' as ProjectType,
     link: 'https://beningastro.netlify.app/',
   },
 ])
+
+const companyProjects = computed(() => allProjects.value.filter((p) => p.type === 'company'))
+const personalProjects = computed(() => allProjects.value.filter((p) => p.type === 'personal'))
+
+const sections = computed(() => {
+  const list = [
+    {
+      key: 'company' as const,
+      title: t.value.projects.sections.companyTitle,
+      subtitle: t.value.projects.sections.companySubtitle,
+      items: companyProjects.value,
+    },
+    {
+      key: 'personal' as const,
+      title: t.value.projects.sections.personalTitle,
+      subtitle: t.value.projects.sections.personalSubtitle,
+      items: personalProjects.value,
+    },
+  ]
+  if (activeFilter.value === 'all') return list
+  return list.filter((s) => s.key === activeFilter.value)
+})
 
 // Contrôle de l'animation d'entrée de page
 const pageReady = ref(false)
@@ -134,74 +180,136 @@ onMounted(() => {
           {{ t.projects.description }}
         </p>
 
-        <!-- Compteur animé -->
-        <div :class="pageReady ? 'animate-fadeInUp' : 'opacity-0'" style="animation-delay: 0.3s;" class="flex items-center gap-3 mt-2">
-          <span class="text-3xl font-heading font-bold text-primary count-badge">{{ allProjects.length }}</span>
-          <span class="text-on-muted text-sm">{{ lang === 'fr' ? 'projets réalisés' : 'completed projects' }}</span>
+        <!-- Compteur + Filtres de distinction -->
+        <div :class="pageReady ? 'animate-fadeInUp' : 'opacity-0'" style="animation-delay: 0.3s;" class="flex flex-wrap items-center justify-between gap-6 mt-2">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl font-heading font-bold text-primary count-badge">{{ allProjects.length }}</span>
+            <span class="text-on-muted text-sm">{{ lang === 'fr' ? 'projets réalisés' : 'completed projects' }}</span>
+          </div>
+
+          <!-- Filtres -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              @click="activeFilter = 'all'"
+              class="px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 border cursor-pointer"
+              :class="
+                activeFilter === 'all'
+                  ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
+                  : 'card-bg border-surface text-on-muted hover:text-on-surface hover:border-primary/40'
+              "
+            >
+              {{ t.projects.types.all }} ({{ allProjects.length }})
+            </button>
+            <button
+              type="button"
+              @click="activeFilter = 'company'"
+              class="px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 border cursor-pointer"
+              :class="
+                activeFilter === 'company'
+                  ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
+                  : 'card-bg border-surface text-on-muted hover:text-on-surface hover:border-primary/40'
+              "
+            >
+              {{ t.projects.sections.companyTitle }} ({{ companyProjects.length }})
+            </button>
+            <button
+              type="button"
+              @click="activeFilter = 'personal'"
+              class="px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 border cursor-pointer"
+              :class="
+                activeFilter === 'personal'
+                  ? 'bg-primary text-white border-primary shadow-md shadow-primary/20'
+                  : 'card-bg border-surface text-on-muted hover:text-on-surface hover:border-primary/40'
+              "
+            >
+              {{ t.projects.sections.personalTitle }} ({{ personalProjects.length }})
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Grille de projets avec stagger premium -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a
-          v-for="(project, i) in allProjects"
-          :key="project.title"
-          :href="project.link"
-          target="_blank"
-          class="project-card group card-bg card-shimmer border rounded-2xl overflow-hidden block cursor-pointer"
-          :class="[
-            pageReady ? 'animate-cardEntrance' : 'opacity-0',
-            project.featured ? 'border-primary shadow-[0_0_20px_rgba(227,27,35,0.3)]' : ''
-          ]"
-          :style="`animation-delay: ${0.3 + i * 0.1}s;`"
-        >
-          <!-- Image avec overlay premium -->
-          <div class="aspect-video overflow-hidden relative">
-            <img
-              :src="project.image"
-              :alt="project.title"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-            />
-            <!-- Overlay gradient -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-opacity duration-300"></div>
-
-            <!-- Badge featured -->
-            <span
-              v-if="project.featured"
-              class="absolute top-3 right-3 bg-primary text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg"
-            >
-              {{ t.projects.status }}
-            </span>
-
-            <!-- Lien icon au hover -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-xl border border-white/30 transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                ↗
+      <!-- Sections de projets distinctes -->
+      <div class="space-y-16">
+        <section v-for="section in sections" :key="section.key">
+          <!-- En-tête de section -->
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8 pb-4 border-b border-surface">
+            <div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-2.5 h-2.5 rounded-full"
+                  :class="section.key === 'company' ? 'bg-primary' : 'bg-on-muted/60'"
+                ></span>
+                <h2 class="font-heading font-bold text-2xl md:text-3xl text-on-surface">
+                  {{ section.title }}
+                </h2>
+                <span
+                  class="text-xs font-bold px-2.5 py-0.5 rounded-full border"
+                  :class="
+                    section.key === 'company'
+                      ? 'badge-bg text-primary'
+                      : 'tag-bg border-surface'
+                  "
+                >
+                  {{ section.items.length }}
+                </span>
               </div>
+              <p class="text-sm text-on-muted mt-1.5">{{ section.subtitle }}</p>
             </div>
           </div>
 
-          <!-- Contenu -->
-          <div class="p-6">
-            <span class="text-primary text-xs font-semibold uppercase tracking-wider">{{ project.category }}</span>
-            <h3 class="font-heading font-bold text-xl text-on-surface mt-2 mb-3 group-hover:text-primary transition-colors duration-300">
-              {{ project.title }}
-            </h3>
-            <p class="text-sm text-on-muted leading-relaxed mb-5 line-clamp-2">{{ project.description }}</p>
+          <!-- Grille de projets -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a
+              v-for="(project, i) in section.items"
+              :key="project.title"
+              :href="project.link"
+              target="_blank"
+              class="project-card group card-bg card-shimmer border border-surface rounded-2xl overflow-hidden block cursor-pointer"
+              :class="pageReady ? 'animate-cardEntrance' : 'opacity-0'"
+              :style="`animation-delay: ${0.2 + i * 0.08}s;`"
+            >
+              <!-- Image avec overlay premium -->
+              <div class="aspect-video overflow-hidden relative">
+                <img
+                  :src="project.image"
+                  :alt="project.title"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <!-- Overlay gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-opacity duration-300"></div>
 
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-2 mt-auto">
-              <span
-                v-for="tag in project.tags"
-                :key="tag"
-                class="text-[11px] font-medium tag-bg px-3 py-1 rounded-full transition-all duration-200 group-hover:border-primary/20"
-              >{{ tag }}</span>
-            </div>
+                <!-- Lien icon au hover -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-400">
+                  <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-xl border border-white/30 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                    ↗
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contenu -->
+              <div class="p-6">
+                <span class="text-primary text-xs font-semibold uppercase tracking-wider">{{ project.category }}</span>
+                <h3 class="font-heading font-bold text-xl text-on-surface mt-2 mb-3 group-hover:text-primary transition-colors duration-300">
+                  {{ project.title }}
+                </h3>
+                <p class="text-sm text-on-muted leading-relaxed mb-5 line-clamp-2">{{ project.description }}</p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2 mt-auto">
+                  <span
+                    v-for="tag in project.tags"
+                    :key="tag"
+                    class="text-[11px] font-medium tag-bg px-3 py-1 rounded-full transition-all duration-200 group-hover:border-primary/20"
+                  >{{ tag }}</span>
+                </div>
+              </div>
+
+              <!-- Barre de progression en bas de carte (couleur primaire) -->
+              <div class="h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-primary to-primary/30 transition-all duration-500 ease-out mt-auto"></div>
+            </a>
           </div>
-
-          <!-- Barre de progression en bas de carte (couleur primaire) -->
-          <div class="h-0.5 w-0 group-hover:w-full bg-gradient-to-r from-primary to-primary/30 transition-all duration-500 ease-out mt-auto"></div>
-        </a>
+        </section>
       </div>
 
     </div>
