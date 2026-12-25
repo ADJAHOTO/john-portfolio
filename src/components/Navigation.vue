@@ -50,7 +50,10 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   setTimeout(onScroll, 100)
 })
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  document.body.style.overflow = ''
+})
 
 watch(
   () => route.fullPath,
@@ -58,6 +61,10 @@ watch(
     menuOpen.value = false
   },
 )
+
+watch(menuOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
 
 // Order matches page flow: Accueil -> Services -> À Propos -> Projets -> Compétences -> Parcours -> Certifications
 const links = computed(() => [
@@ -89,6 +96,13 @@ const scrollToTopIfHome = (href: string) => {
 
 <template>
   <header class="fixed top-0 left-0 w-full z-[100] px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pointer-events-none">
+    <!-- Backdrop dimming behind open mobile menu -->
+    <div
+      v-if="menuOpen"
+      @click="menuOpen = false"
+      class="lg:hidden fixed inset-0 bg-black/70 backdrop-blur-sm pointer-events-auto animate-fadeIn"
+    ></div>
+
     <!-- Top laser reading progress bar -->
     <div
       v-if="scrolled"
@@ -98,7 +112,7 @@ const scrollToTopIfHome = (href: string) => {
 
     <!-- Floating Glassmorphism Pill Container -->
     <nav
-      class="nav-pill pointer-events-auto max-w-[1340px] mx-auto w-full rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-4 transition-all duration-500"
+      class="nav-pill relative z-10 pointer-events-auto max-w-[1340px] mx-auto w-full rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-4 transition-all duration-500"
       :class="scrolled ? 'scale-[0.99]' : 'scale-100'"
     >
       <!-- Left: Brand Logo + Name -->
@@ -249,28 +263,32 @@ const scrollToTopIfHome = (href: string) => {
     <!-- Floating Mobile Dropdown Card -->
     <div
       v-if="menuOpen"
-      class="lg:hidden pointer-events-auto nav-pill max-w-[1340px] mx-auto mt-2.5 rounded-3xl py-4 px-5 flex flex-col gap-1.5 animate-fadeIn max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+      class="lg:hidden relative z-10 pointer-events-auto nav-mobile-panel max-w-[1340px] mx-auto mt-2.5 rounded-3xl p-4 flex flex-col gap-1.5 animate-fadeIn max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
     >
       <router-link
         v-for="link in links"
         :key="link.href + '-m'"
         :to="link.href"
         @click="menuOpen = false; scrollToTopIfHome(link.href)"
-        class="text-base font-medium py-2.5 px-3 rounded-xl transition-colors duration-200 flex items-center justify-between"
+        class="font-heading text-base py-3 px-4 rounded-2xl transition-all duration-200 flex items-center justify-between border"
         :class="
           isLinkActive(link.href)
-            ? 'text-primary bg-primary/10 font-semibold'
-            : 'text-on-surface/85 hover:text-primary hover:bg-primary/5'
+            ? 'text-primary bg-primary/12 border-primary/30 font-bold'
+            : 'text-on-surface font-semibold border-transparent hover:text-primary hover:bg-primary/5'
         "
       >
         <span>{{ link.label }}</span>
-        <span v-if="isLinkActive(link.href)" class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+        <span
+          v-if="isLinkActive(link.href)"
+          class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#E31B23]"
+        ></span>
+        <span v-else class="text-xs text-on-muted/60">→</span>
       </router-link>
 
       <router-link
         to="/#contact"
         @click="menuOpen = false"
-        class="nav-cta-pill mt-2 text-center text-sm font-semibold py-3 rounded-full transition-all duration-300"
+        class="bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 mt-2 text-center font-heading text-sm font-bold py-3.5 rounded-full transition-all duration-300"
       >
         {{ t.nav.cta }}
       </router-link>
