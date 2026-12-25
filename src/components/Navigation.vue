@@ -9,26 +9,29 @@ const route = useRoute()
 const { isDark, toggle } = useTheme()
 const { lang, t, toggleLang } = useI18n()
 const scrolled = ref(false)
+const scrollProgress = ref(0)
 const menuOpen = ref(false)
 const activeSection = ref('')
 
-const onScroll = () => { 
-  scrolled.value = window.scrollY > 50
+const onScroll = () => {
+  scrolled.value = window.scrollY > 30
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0
 
-  const sections = ['a-propos', 'projets', 'competences', 'parcours', 'contact']
+  // Exact same top-to-bottom order as HomeView.vue: Services -> À Propos -> Projets -> Compétences -> Parcours -> Contact
+  const sections = ['services', 'a-propos', 'projets', 'competences', 'parcours', 'contact']
   let current = ''
 
   for (const id of sections) {
     const el = document.getElementById(id)
     if (el) {
       const rect = el.getBoundingClientRect()
-      if (rect.top <= window.innerHeight / 2.5) {
+      if (rect.top <= window.innerHeight / 2.4) {
         current = id
       }
     }
   }
 
-  // Handle bottom of page
   if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) {
     const contactEl = document.getElementById('contact')
     if (contactEl) {
@@ -36,8 +39,7 @@ const onScroll = () => {
     }
   }
 
-  // Handle very top of page
-  if (window.scrollY < 100) {
+  if (window.scrollY < 140) {
     current = ''
   }
 
@@ -45,123 +47,226 @@ const onScroll = () => {
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll)
-  setTimeout(onScroll, 100) // Initial check
+  window.addEventListener('scroll', onScroll, { passive: true })
+  setTimeout(onScroll, 100)
 })
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
+// Order matches page flow: Accueil -> Services -> À Propos -> Projets -> Compétences -> Parcours -> Certifications
 const links = computed(() => [
+  { label: t.value.nav.home, href: '/' },
+  { label: t.value.nav.services, href: '/#services' },
   { label: t.value.nav.about, href: '/#a-propos' },
   { label: t.value.nav.projects, href: '/#projets' },
-  { label: t.value.nav.certifications, href: '/certifications' },
   { label: t.value.nav.skills, href: '/#competences' },
   { label: t.value.nav.path, href: '/#parcours' },
-  { label: t.value.nav.contact, href: '/#contact' },
+  { label: t.value.nav.certifications, href: '/certifications' },
 ])
 
 const isLinkActive = (href: string) => {
+  if (href === '/') {
+    return route.path === '/' && activeSection.value === ''
+  }
   if (href.startsWith('/#')) {
     return route.path === '/' && activeSection.value === href.split('#')[1]
   }
   return route.path === href
 }
+
+const scrollToTopIfHome = (href: string) => {
+  if (href === '/' && route.path === '/') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
 </script>
 
 <template>
-  <nav
-    class="fixed top-0 left-0 w-full z-[100] transition-all duration-500"
-    :class="scrolled
-      ? 'py-3 nav-bg backdrop-blur-xl shadow-lg shadow-black/10 border-b border-surface'
-      : 'py-5 bg-transparent'"
-  >
-    <div class="max-w-[1536px] mx-auto px-6 lg:px-12 w-full flex items-center justify-between">
-      <router-link to="/" class="group flex items-center gap-2.5 font-heading font-bold text-xl tracking-tight text-on-surface hover:text-primary transition-colors">
+  <header class="fixed top-0 left-0 w-full z-[100] px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pointer-events-none">
+    <!-- Top laser reading progress bar -->
+    <div
+      v-if="scrolled"
+      class="fixed top-0 left-0 h-[2px] bg-primary shadow-[0_0_10px_#E31B23] transition-[width] duration-75 z-[110]"
+      :style="{ width: scrollProgress + '%' }"
+    ></div>
+
+    <!-- Floating Glassmorphism Pill Container -->
+    <nav
+      class="nav-pill pointer-events-auto max-w-[1340px] mx-auto w-full rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-4 transition-all duration-500"
+      :class="scrolled ? 'scale-[0.99]' : 'scale-100'"
+    >
+      <!-- Left: Brand Logo + Name -->
+      <router-link
+        to="/"
+        @click="scrollToTopIfHome('/')"
+        class="group flex items-center gap-2.5 font-heading font-bold text-xl tracking-tight text-on-surface hover:text-primary transition-colors shrink-0 pl-1"
+      >
         <img
           :src="brandLogo"
           alt="JB Dev Logo"
-          class="w-9 h-9 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300"
+          class="w-9 h-9 rounded-full shadow-sm group-hover:scale-105 transition-transform duration-300"
         />
         <span>John<span class="text-primary">.</span></span>
       </router-link>
 
-      <!-- Desktop links -->
-      <div class="hidden md:flex items-center gap-8">
+      <!-- Center: Desktop Navigation Links -->
+      <div class="hidden xl:flex items-center gap-6">
         <router-link
-          v-for="link in links" :key="link.label"
+          v-for="link in links"
+          :key="link.href"
           :to="link.href"
-          class="text-sm transition-colors duration-300 font-medium relative"
-          :class="[
+          @click="scrollToTopIfHome(link.href)"
+          class="text-[13.5px] font-medium transition-colors duration-300 relative py-1 whitespace-nowrap"
+          :class="
             isLinkActive(link.href)
-              ? 'text-primary'
-              : 'text-on-muted hover:text-on-surface'
-          ]"
+              ? 'text-primary font-semibold'
+              : 'text-on-surface/80 hover:text-primary'
+          "
         >
           {{ link.label }}
           <span
             v-if="isLinkActive(link.href)"
-            class="absolute -bottom-1 left-0 w-full h-[2px] bg-primary rounded-full"
+            class="absolute -bottom-0.5 left-0 w-full h-[1.8px] bg-primary rounded-full"
           ></span>
         </router-link>
+      </div>
 
-        <div class="flex items-center gap-2">
-          <!-- Language toggle -->
-          <button
-            @click="toggleLang"
-            class="h-10 px-3 rounded-full flex items-center justify-center border border-surface card-bg hover:border-primary/30 transition-all duration-300 hover:scale-110 text-xs font-bold uppercase tracking-widest text-on-surface"
-            :title="lang === 'fr' ? 'Switch to English' : 'Passer au Français'"
-          >
-            {{ lang }}
-          </button>
+      <!-- Compact Desktop Links for lg (1024-1279px) -->
+      <div class="hidden lg:flex xl:hidden items-center gap-4">
+        <router-link
+          v-for="link in links"
+          :key="link.href + '-lg'"
+          :to="link.href"
+          @click="scrollToTopIfHome(link.href)"
+          class="text-xs font-medium transition-colors duration-300 relative py-1 whitespace-nowrap"
+          :class="
+            isLinkActive(link.href)
+              ? 'text-primary font-semibold'
+              : 'text-on-surface/80 hover:text-primary'
+          "
+        >
+          {{ link.label }}
+          <span
+            v-if="isLinkActive(link.href)"
+            class="absolute -bottom-0.5 left-0 w-full h-[1.8px] bg-primary rounded-full"
+          ></span>
+        </router-link>
+      </div>
 
-          <!-- Theme toggle -->
-          <button
-            @click="toggle"
-            class="w-10 h-10 rounded-full flex items-center justify-center border border-surface card-bg hover:border-primary/30 transition-all duration-300 hover:scale-110"
-            :title="isDark ? 'Mode clair' : 'Mode sombre'"
-          >
-            <span v-if="isDark" class="text-lg">☀️</span>
-            <span v-else class="text-lg">🌙</span>
-          </button>
-        </div>
+      <!-- Right: Language with flag + Theme toggle + Pill CTA -->
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <!-- Language selector with crisp SVG flag -->
+        <button
+          type="button"
+          @click="toggleLang"
+          class="h-9 px-3 rounded-full flex items-center gap-2 hover:bg-primary/10 transition-all duration-300 text-xs font-bold uppercase tracking-wider text-on-surface cursor-pointer"
+          :title="lang === 'fr' ? 'Switch to English' : 'Passer au Français'"
+        >
+          <!-- FR Flag SVG -->
+          <svg v-if="lang === 'fr'" class="w-4 h-3 rounded-[2px] shadow-xs shrink-0" viewBox="0 0 3 2">
+            <rect width="1" height="2" x="0" fill="#002395" />
+            <rect width="1" height="2" x="1" fill="#FFFFFF" />
+            <rect width="1" height="2" x="2" fill="#ED2939" />
+          </svg>
+          <!-- GB Flag SVG -->
+          <svg v-else class="w-4 h-3 rounded-[2px] shadow-xs shrink-0" viewBox="0 0 60 30">
+            <rect width="60" height="30" fill="#012169" />
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3" />
+            <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+          </svg>
+          <span>{{ lang }}</span>
+          <span class="text-[10px] opacity-60">▾</span>
+        </button>
 
-        <router-link to="/#contact" class="text-sm font-semibold bg-primary hover:bg-primary/80 text-white px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
+        <!-- Theme toggle -->
+        <button
+          type="button"
+          @click="toggle"
+          class="w-9 h-9 rounded-full flex items-center justify-center border border-surface hover:border-primary/40 transition-all duration-300 hover:scale-105 cursor-pointer"
+          :title="isDark ? 'Mode clair' : 'Mode sombre'"
+        >
+          <span v-if="isDark" class="text-sm">☀️</span>
+          <span v-else class="text-sm">🌙</span>
+        </button>
+
+        <!-- High-contrast Capsule CTA Button -->
+        <router-link
+          to="/#contact"
+          class="nav-cta-pill text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
+        >
           {{ t.nav.cta }}
         </router-link>
       </div>
 
-      <!-- Mobile: lang + theme + hamburger -->
-      <div class="md:hidden flex items-center gap-3">
-        <button @click="toggleLang" class="h-9 px-2 rounded-full flex items-center justify-center border border-surface card-bg text-[10px] font-bold uppercase tracking-widest text-on-surface">
-          {{ lang }}
+      <!-- Mobile / Tablet (< lg): lang + theme + hamburger inside the pill -->
+      <div class="lg:hidden flex items-center gap-2">
+        <button
+          type="button"
+          @click="toggleLang"
+          class="h-8 px-2.5 rounded-full flex items-center gap-1.5 border border-surface text-[11px] font-bold uppercase text-on-surface"
+        >
+          <span>{{ lang === 'fr' ? '🇫🇷' : '🇬🇧' }}</span>
+          <span>{{ lang }}</span>
         </button>
-        <button @click="toggle" class="w-9 h-9 rounded-full flex items-center justify-center border border-surface card-bg">
-          <span v-if="isDark" class="text-base">☀️</span>
-          <span v-else class="text-base">🌙</span>
+        <button
+          type="button"
+          @click="toggle"
+          class="w-8 h-8 rounded-full flex items-center justify-center border border-surface"
+        >
+          <span v-if="isDark" class="text-sm">☀️</span>
+          <span v-else class="text-sm">🌙</span>
         </button>
-        <button @click="menuOpen = !menuOpen" class="flex flex-col gap-1.5 p-2">
-          <span class="w-6 h-0.5 bg-current text-on-surface transition-all" :class="menuOpen ? 'rotate-45 translate-y-2' : ''"></span>
-          <span class="w-6 h-0.5 bg-current text-on-surface transition-all" :class="menuOpen ? 'opacity-0' : ''"></span>
-          <span class="w-4 h-0.5 bg-current text-on-surface transition-all" :class="menuOpen ? '-rotate-45 -translate-y-2 w-6' : ''"></span>
+        <button
+          type="button"
+          @click="menuOpen = !menuOpen"
+          class="w-9 h-9 rounded-full flex flex-col items-center justify-center gap-1.5 hover:bg-primary/10 transition-colors"
+          aria-label="Menu"
+        >
+          <span
+            class="w-5 h-0.5 bg-current text-on-surface transition-all duration-300"
+            :class="menuOpen ? 'rotate-45 translate-y-2' : ''"
+          ></span>
+          <span
+            class="w-5 h-0.5 bg-current text-on-surface transition-all duration-300"
+            :class="menuOpen ? 'opacity-0' : ''"
+          ></span>
+          <span
+            class="w-5 h-0.5 bg-current text-on-surface transition-all duration-300"
+            :class="menuOpen ? '-rotate-45 -translate-y-2' : ''"
+          ></span>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile menu -->
+    <!-- Floating Mobile Dropdown Card -->
     <div
       v-if="menuOpen"
-      class="md:hidden absolute top-full left-0 w-full bg-surface border-b border-surface py-6 px-6 flex flex-col gap-4 animate-fadeIn"
+      class="lg:hidden pointer-events-auto nav-pill max-w-[1340px] mx-auto mt-2.5 rounded-3xl py-5 px-6 flex flex-col gap-2 animate-fadeIn"
     >
       <router-link
-        v-for="link in links" :key="link.label"
+        v-for="link in links"
+        :key="link.href + '-m'"
         :to="link.href"
-        @click="menuOpen = false"
-        class="text-lg font-medium py-2 transition-colors duration-300"
-        :class="[
+        @click="menuOpen = false; scrollToTopIfHome(link.href)"
+        class="text-base font-medium py-2.5 px-3 rounded-xl transition-colors duration-200 flex items-center justify-between"
+        :class="
           isLinkActive(link.href)
-            ? 'text-primary'
-            : 'text-on-muted hover:text-on-surface'
-        ]"
-      >{{ link.label }}</router-link>
+            ? 'text-primary bg-primary/10 font-semibold'
+            : 'text-on-surface/85 hover:text-primary hover:bg-primary/5'
+        "
+      >
+        <span>{{ link.label }}</span>
+        <span v-if="isLinkActive(link.href)" class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+      </router-link>
+
+      <router-link
+        to="/#contact"
+        @click="menuOpen = false"
+        class="nav-cta-pill mt-2 text-center text-sm font-semibold py-3 rounded-full transition-all duration-300"
+      >
+        {{ t.nav.cta }}
+      </router-link>
     </div>
-  </nav>
+  </header>
 </template>

@@ -5,58 +5,171 @@ import { useI18n } from '../composables/useI18n'
 
 const sectionRef = ref<HTMLElement | null>(null)
 useScrollReveal(sectionRef)
-const { t } = useI18n()
+const { lang, t } = useI18n()
 </script>
 
 <template>
-  <section ref="sectionRef" id="a-propos" class="py-24 px-6 lg:px-12 bg-surface-2 overflow-hidden">
-    <div class="max-w-6xl mx-auto w-full text-center">
-      <div data-reveal="up">
-        <span class="text-primary text-sm font-semibold uppercase tracking-wider">{{ t.about.title }}</span>
-        <h2 class="font-heading font-bold text-4xl md:text-5xl mt-2 mb-10 text-on-surface">{{ t.about.subtitle }}</h2>
+  <section
+    ref="sectionRef"
+    id="a-propos"
+    class="py-28 px-6 lg:px-12 bg-surface-2 relative overflow-hidden"
+  >
+    <div class="max-w-[1536px] mx-auto w-full relative z-10">
+      <!-- Header -->
+      <div class="mb-14" data-reveal="up">
+        <div class="inline-flex items-center gap-2.5 mb-3">
+          <span class="w-6 h-[2px] bg-primary"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
+            {{ t.about.title }}
+          </span>
+        </div>
+        <h2 class="font-heading font-bold text-4xl md:text-5xl text-on-surface">
+          {{ t.about.subtitle }}
+        </h2>
       </div>
 
-      <div class="card-bg border border-surface rounded-3xl p-8 md:p-12 shadow-xl relative text-left" data-reveal="up" data-delay="1">
-        <p class="text-xl md:text-2xl text-on-surface/90 font-medium leading-relaxed mb-10 border-l-4 border-primary pl-6 py-2">
-          {{ t.about.description }}
-        </p>
+      <!-- Futuristic Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Main Bio Bento Card (8 cols) -->
+        <div
+          data-reveal="up"
+          data-delay="1"
+          class="lg:col-span-8 card-bg border border-surface rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden flex flex-col justify-between"
+        >
+          <div
+            class="absolute -top-16 -right-16 w-56 h-56 bg-primary rounded-full blur-[120px] opacity-10 pointer-events-none"
+          ></div>
 
-        <div class="space-y-6 text-on-muted leading-relaxed text-base md:text-lg">
-          <p v-for="(p, index) in t.about.content" :key="index" v-html="p"></p>
-        </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-[0.25em] text-primary mb-4">
+              // PROFILE.OVERVIEW
+            </div>
 
-        <div class="mt-12 pt-8 border-t border-surface flex flex-col sm:flex-row items-center gap-6">
-          <div class="flex -space-x-3">
-            <div v-for="i in 3" :key="i" class="w-12 h-12 rounded-full border-4 border-surface-2 bg-primary/10 flex items-center justify-center text-lg shadow-sm">
-              {{ ['⚡', '💻', '🚀'][i-1] }}
+            <p
+              class="text-xl md:text-2xl text-on-surface font-heading font-semibold leading-snug mb-8 border-l-4 border-primary pl-6 py-1"
+            >
+              {{ t.about.description }}
+            </p>
+
+            <div class="space-y-5 text-on-muted leading-relaxed text-base md:text-lg">
+              <p v-for="(p, index) in t.about.content" :key="index" v-html="p"></p>
             </div>
           </div>
-          <p class="text-sm md:text-base font-heading font-bold italic text-primary tracking-wide">
-            {{ t.about.signature }}
-          </p>
+
+          <div
+            class="mt-10 pt-7 border-t border-surface flex flex-wrap items-center justify-between gap-4"
+          >
+            <div class="flex items-center gap-4">
+              <div class="flex -space-x-2.5">
+                <div
+                  v-for="(icon, i) in ['⚡', '🧠', '🚀']"
+                  :key="i"
+                  class="w-11 h-11 rounded-full border-2 border-surface card-bg flex items-center justify-center text-base shadow-sm"
+                >
+                  {{ icon }}
+                </div>
+              </div>
+              <p class="text-sm md:text-base font-heading font-bold text-primary">
+                {{ t.about.signature }}
+              </p>
+            </div>
+
+            <a
+              href="mailto:jeanbenissea@gmail.com"
+              class="font-mono text-xs text-on-muted hover:text-primary transition-colors"
+            >
+              jeanbenissea@gmail.com ↗
+            </a>
+          </div>
         </div>
-        
-        <!-- Subtle background decoration inside the card -->
-        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+
+        <!-- Right Bento Column (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          <!-- Verified Certifications Bento Card -->
+          <router-link
+            to="/certifications"
+            data-reveal="up"
+            data-delay="2"
+            class="group bg-[#0b0b0b] text-white border border-white/10 hover:border-primary/60 rounded-3xl p-7 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl block"
+          >
+            <div
+              class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/25 blur-3xl rounded-full pointer-events-none"
+            ></div>
+
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
+                // CREDENTIALS
+              </span>
+              <span
+                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sm group-hover:bg-primary group-hover:rotate-45 transition-all duration-300"
+              >
+                ↗
+              </span>
+            </div>
+
+            <div class="text-4xl font-heading font-extrabold mb-1">
+              03 <span class="text-primary text-lg font-mono">CERTIFS</span>
+            </div>
+            <p class="text-white/65 text-sm mb-6">
+              {{
+                lang === 'fr'
+                  ? '33 cours officiels validés sur Coursera (IBM & Microsoft).'
+                  : '33 official courses completed on Coursera (IBM & Microsoft).'
+              }}
+            </p>
+
+            <div class="space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.05] border border-white/10">
+                <span>IBM DevOps & Software Eng.</span>
+                <span class="text-primary font-bold">15</span>
+              </div>
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.05] border border-white/10">
+                <span>IBM Data Science</span>
+                <span class="text-primary font-bold">12</span>
+              </div>
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.05] border border-white/10">
+                <span>Microsoft Python Dev.</span>
+                <span class="text-primary font-bold">06</span>
+              </div>
+            </div>
+          </router-link>
+
+          <!-- Location & Availability Telemetry Card -->
+          <div
+            data-reveal="up"
+            data-delay="3"
+            class="card-bg border border-surface rounded-3xl p-7 flex-1 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-on-muted">
+                // BASE.LOCATION
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-500">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                UTC+1
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-heading font-bold text-2xl text-on-surface">
+                Cotonou, {{ t.contact.country }}
+              </h3>
+              <p class="text-sm text-on-muted mt-1">
+                {{
+                  lang === 'fr'
+                    ? 'Disponible en présentiel, hybride ou full-remote international.'
+                    : 'Available on-site, hybrid, or international full-remote.'
+                }}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-surface flex items-center justify-between text-xs font-mono text-on-muted">
+              <span>IFRI · GÉNIE LOGICIEL</span>
+              <span class="text-primary font-bold">FR / EN</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.animate-spin-slow {
-  animation: spin 15s linear infinite;
-}
-.animate-reverse-spin-slow {
-  animation: reverse-spin 10s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes reverse-spin {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-</style>

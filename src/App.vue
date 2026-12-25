@@ -3,13 +3,15 @@ import Navigation from './components/Navigation.vue'
 import Footer from './components/Footer.vue'
 import WhatsAppFab from './components/WhatsAppFab.vue'
 import LoadingOverlay from './components/LoadingOverlay.vue'
+import Preloader from './components/Preloader.vue'
 import { useLoader } from './composables/useLoader'
 
 const { isLoading } = useLoader()
 </script>
 
 <template>
-  <div class="min-h-screen bg-background selection:bg-primary selection:text-white">
+  <div class="min-h-screen bg-surface selection:bg-primary selection:text-white">
+    <Preloader />
     <Navigation />
 
     <router-view v-slot="{ Component }">
@@ -27,7 +29,7 @@ const { isLoading } = useLoader()
 <style>
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.5s ease;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .page-enter-from,

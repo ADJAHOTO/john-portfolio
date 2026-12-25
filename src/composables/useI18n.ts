@@ -5,13 +5,15 @@ const currentLang = ref(localStorage.getItem('portfolio-lang') || 'fr')
 const translations: Record<string, any> = {
   fr: {
     nav: {
+      home: 'Accueil',
       about: 'À Propos',
+      services: 'Services',
       projects: 'Projets',
-      certifications: 'Mes Certifications',
+      certifications: 'Certifications',
       skills: 'Compétences',
       path: 'Parcours',
       contact: 'Contact',
-      cta: 'Me contacter',
+      cta: 'Contactez-moi',
     },
     hero: {
       status: 'Disponible pour de nouveaux projets',
@@ -37,7 +39,7 @@ const translations: Record<string, any> = {
         "Passionné par le développement web depuis plusieurs années, je me suis spécialisé dans la création d'applications robustes et scalables.",
       content: [
         'Mon parcours a commencé par une fascination pour la manière dont le code peut résoudre des problèmes concrets. Aujourd\'hui, je combine ma maîtrise du <span class="text-primary font-semibold">Frontend (Vue.js/React)</span> et du <span class="text-primary font-semibold">Backend (FastAPI/Node.js)</span> pour offrir des solutions complètes.',
-        "Actuellement en licence <span class=\"text-primary font-semibold\">Génie Logiciel à l'IFRI</span>, j'ai eu l'opportunité de travailler sur des projets d'envergure au sein de <span class=\"text-primary font-semibold\">Kapital Human & Conseils</span>, où j'ai affiné mes compétences en intégration d'API et en architecture applicative.",
+        "Titulaire d'une <span class=\"text-primary font-semibold\">Licence en Génie Logiciel à l'IFRI</span>, j'ai eu l'opportunité de travailler sur des projets d'envergure au sein de <span class=\"text-primary font-semibold\">Kapital Human & Conseils</span>, où j'ai affiné mes compétences en intégration d'API et en architecture applicative.",
         "Mon objectif est de toujours repousser les limites de l'expérience utilisateur tout en garantissant une performance optimale sous le capot.",
       ],
       signature: 'Prêt à relever de nouveaux défis.',
@@ -174,6 +176,67 @@ const translations: Record<string, any> = {
       madeWith: 'Conçu avec ❤️ et Vue.js',
     },
     Loading: 'Chargement...',
+    preloader: {
+      role: 'JEAN BÉNISSE ADJAHOTO // FULLSTACK & DEVOPS',
+      loading: 'CHARGEMENT',
+      location: 'COTONOU, BÉNIN',
+    },
+    marquee: [
+      'Développement Fullstack',
+      'Architecture API & Backend',
+      'DevOps & Conteneurisation',
+      'Data Science & IA',
+      'Interfaces Modernes Vue & React',
+      'Bases de Données & Cloud',
+    ],
+    services: {
+      badge: 'Mes Spécialisations',
+      title: 'Les services que je fournis',
+      subtitle:
+        'De l’architecture backend robuste aux interfaces futuristes et au déploiement conteneurisé, je conçois des produits digitaux complets.',
+      items: [
+        {
+          num: '01',
+          title: 'Ingénierie Web Fullstack',
+          description:
+            'Conception et développement d’applications web modernes, réactives et scalables, avec une expérience utilisateur fluide et un code maintenable.',
+          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'TypeScript', 'Tailwind CSS'],
+          metrics: 'UI Haute Performance · SPA / SSR',
+        },
+        {
+          num: '02',
+          title: 'Architecture Backend & APIs REST',
+          description:
+            'Développement de moteurs backend rapides et sécurisés, gestion multi-rôles, authentification JWT et intégrations tierces complexes.',
+          tags: ['FastAPI', 'Django', 'Node.js & Express', 'Architecture Microservices'],
+          metrics: 'Latence minimale · Sécurité & Scalabilité',
+        },
+        {
+          num: '03',
+          title: 'DevOps, Cloud & Conteneurisation',
+          description:
+            'Automatisation des déploiements, orchestration de conteneurs et pipelines CI/CD pour livrer en production rapidement et en toute fiabilité.',
+          tags: ['Docker & Kubernetes', 'CI/CD GitHub Actions', 'Linux & Bash', 'Monitoring'],
+          metrics: 'Certifié IBM DevOps & Software Engineering',
+        },
+        {
+          num: '04',
+          title: 'Bases de Données & Modélisation',
+          description:
+            'Structuration de schémas relationnels et NoSQL optimisés, requêtes performantes, intégrité des données et synchronisation temps réel.',
+          tags: ['PostgreSQL', 'MongoDB', 'SQL Avancé', 'Firebase'],
+          metrics: 'Modélisation robuste · Haute disponibilité',
+        },
+        {
+          num: '05',
+          title: 'Data Science & Intégration IA',
+          description:
+            'Exploitation des données, tableaux de bord analytiques, modèles prédictifs et intégration d’IA générative (LLMs) au cœur de vos applications.',
+          tags: ['Python & Pandas', 'Machine Learning', 'OpenAI / LLMs', 'Data Visualization'],
+          metrics: 'Certifié IBM Data Science & Microsoft Python',
+        },
+      ],
+    },
     certifications: {
       badge: 'Formations & Diplômes',
       title: 'Mes Certifications',
@@ -292,13 +355,15 @@ const translations: Record<string, any> = {
   },
   en: {
     nav: {
+      home: 'Home',
       about: 'About',
+      services: 'Services',
       projects: 'Projects',
       certifications: 'Certifications',
       skills: 'Skills',
       path: 'Experience',
       contact: 'Contact',
-      cta: 'Get in touch',
+      cta: 'Contact me',
     },
     hero: {
       status: 'Available for new projects',
@@ -324,7 +389,7 @@ const translations: Record<string, any> = {
         'Passionate about web development for several years, I have specialized in creating robust and scalable applications.',
       content: [
         'My journey began with a fascination for how code can solve complex problems. Today, I combine my mastery of <span class="text-primary font-semibold">Frontend (Vue.js/React)</span> and <span class="text-primary font-semibold">Backend (FastAPI/Node.js)</span> to deliver end-to-end solutions.',
-        'Currently pursuing a <span class="text-primary font-semibold">Software Engineering degree at IFRI</span>, I had the opportunity to work on large-scale projects at <span class="text-primary font-semibold">Kapital Human & Conseils</span>, where I honed my skills in API integration and application architecture.',
+        'Holding a <span class="text-primary font-semibold">B.Sc. in Software Engineering from IFRI</span>, I had the opportunity to work on large-scale projects at <span class="text-primary font-semibold">Kapital Human & Conseils</span>, where I honed my skills in API integration and application architecture.',
         'My goal is to always push the boundaries of user experience while ensuring optimal performance under the hood.',
       ],
       signature: 'Ready for new challenges.',
@@ -461,6 +526,67 @@ const translations: Record<string, any> = {
       madeWith: 'Designed with ❤️ and Vue.js',
     },
     Loading: 'Loading...',
+    preloader: {
+      role: 'JEAN BÉNISSE ADJAHOTO // FULLSTACK & DEVOPS',
+      loading: 'LOADING',
+      location: 'COTONOU, BENIN',
+    },
+    marquee: [
+      'Fullstack Engineering',
+      'Backend & API Architecture',
+      'DevOps & Containerization',
+      'Data Science & AI',
+      'Modern Vue & React UI',
+      'Databases & Cloud Native',
+    ],
+    services: {
+      badge: 'My Specializations',
+      title: 'Services I Provide',
+      subtitle:
+        'From high-performance backend architectures to futuristic interfaces and containerized deployments, I build end-to-end digital products.',
+      items: [
+        {
+          num: '01',
+          title: 'Fullstack Web Engineering',
+          description:
+            'Design and development of modern, responsive, and scalable web applications with seamless UX and clean, maintainable code.',
+          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'TypeScript', 'Tailwind CSS'],
+          metrics: 'High-Performance UI · SPA / SSR',
+        },
+        {
+          num: '02',
+          title: 'Backend Architecture & REST APIs',
+          description:
+            'Building fast, secure backend engines with role-based access control, JWT authentication, and complex third-party integrations.',
+          tags: ['FastAPI', 'Django', 'Node.js & Express', 'Microservices'],
+          metrics: 'Low Latency · Security & Scalability',
+        },
+        {
+          num: '03',
+          title: 'DevOps, Cloud & Containers',
+          description:
+            'Automating deployments, container orchestration, and CI/CD pipelines to ship reliable software faster.',
+          tags: ['Docker & Kubernetes', 'CI/CD GitHub Actions', 'Linux & Bash', 'Observability'],
+          metrics: 'IBM DevOps & Software Engineering Certified',
+        },
+        {
+          num: '04',
+          title: 'Database Design & Management',
+          description:
+            'Crafting optimized relational and NoSQL schemas, high-speed queries, data integrity, and real-time synchronization.',
+          tags: ['PostgreSQL', 'MongoDB', 'Advanced SQL', 'Firebase'],
+          metrics: 'Robust Modeling · High Availability',
+        },
+        {
+          num: '05',
+          title: 'Data Science & AI Integration',
+          description:
+            'Data analytics, interactive dashboards, predictive models, and embedding Generative AI (LLMs) into real-world products.',
+          tags: ['Python & Pandas', 'Machine Learning', 'OpenAI / LLMs', 'Data Visualization'],
+          metrics: 'IBM Data Science & Microsoft Python Certified',
+        },
+      ],
+    },
     certifications: {
       badge: 'Credentials & Training',
       title: 'My Certifications',
