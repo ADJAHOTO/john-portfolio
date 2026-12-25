@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
 import { useI18n } from '../composables/useI18n'
+import brandLogo from '../assets/logo.svg'
 
 const route = useRoute()
 const { isDark, toggle } = useTheme()
@@ -74,8 +75,13 @@ const isLinkActive = (href: string) => {
       : 'py-5 bg-transparent'"
   >
     <div class="max-w-[1536px] mx-auto px-6 lg:px-12 w-full flex items-center justify-between">
-      <router-link to="/" class="font-heading font-bold text-xl tracking-tight text-on-surface hover:text-primary transition-colors">
-        John<span class="text-primary">.</span>
+      <router-link to="/" class="group flex items-center gap-2.5 font-heading font-bold text-xl tracking-tight text-on-surface hover:text-primary transition-colors">
+        <img
+          :src="brandLogo"
+          alt="JB Dev Logo"
+          class="w-9 h-9 rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-300"
+        />
+        <span>John<span class="text-primary">.</span></span>
       </router-link>
 
       <!-- Desktop links -->

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from '../composables/useI18n'
+import brandLogo from '../assets/logo.svg'
 const { t } = useI18n()
 </script>
 
@@ -17,12 +18,17 @@ const { t } = useI18n()
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
         <!-- Logo & Tagline -->
         <div class="col-span-1 lg:col-span-2">
-          <a
-            href="#"
-            class="font-heading font-bold text-2xl tracking-tighter text-on-surface mb-6 block"
+          <router-link
+            to="/"
+            class="group inline-flex items-center gap-3 font-heading font-bold text-2xl tracking-tighter text-on-surface hover:text-primary transition-colors mb-6"
           >
-            JB<span class="text-primary">.</span>
-          </a>
+            <img
+              :src="brandLogo"
+              alt="JB Dev Logo"
+              class="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition-transform duration-300"
+            />
+            <span>JB<span class="text-primary">.</span></span>
+          </router-link>
           <p class="text-on-muted max-w-xs leading-relaxed mb-8">
             Digital Creator & Fullstack Developer. Transforming complex ideas into elegant digital
             solutions.
