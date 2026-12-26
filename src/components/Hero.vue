@@ -1,4 +1,11 @@
 <script setup lang="ts">
+/**
+ * @file components/Hero.vue
+ * @description Section d'introduction (Hero) cyber-futuriste :
+ * - Grille architecturale `cyber-grid`, titre dégradé animé, appels à l'action et téléchargement du CV PDF.
+ * - Bandeau de 4 indicateurs clés en glassmorphism (Technologies, Projets, Certifications, Diplôme).
+ * - Portrait encadré style HUD avec badge circulaire rotatif SVG (« HIRE ME • DISPONIBLE »).
+ */
 import { useI18n } from '../composables/useI18n'
 import cvFile from '../assets/cv.pdf'
 

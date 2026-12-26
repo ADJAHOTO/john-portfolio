@@ -1,3 +1,10 @@
+/**
+ * @file composables/useI18n.ts
+ * @description Système d'internationalisation léger et réactif (Français `fr` / Anglais `en`).
+ * Persiste la langue choisie dans `localStorage` sous la clé `portfolio-lang`.
+ * Pour ajouter un texte traduisible (nouveau projet, nouvelle certification, nouvelle section),
+ * ajouter la clé correspondante à la fois dans `translations.fr` et `translations.en`.
+ */
 import { ref, computed } from 'vue'
 
 const currentLang = ref(localStorage.getItem('portfolio-lang') || 'fr')
@@ -200,7 +207,7 @@ const translations: Record<string, any> = {
           title: 'Ingénierie Web Fullstack',
           description:
             'Conception et développement d’applications web modernes, réactives et scalables, avec une expérience utilisateur fluide et un code maintenable.',
-          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'TypeScript', 'Tailwind CSS'],
+          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'Angular', 'TypeScript', 'Tailwind CSS'],
           metrics: 'UI Haute Performance · SPA / SSR',
         },
         {
@@ -550,7 +557,7 @@ const translations: Record<string, any> = {
           title: 'Fullstack Web Engineering',
           description:
             'Design and development of modern, responsive, and scalable web applications with seamless UX and clean, maintainable code.',
-          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'TypeScript', 'Tailwind CSS'],
+          tags: ['Vue.js 3 & Pinia', 'React & Next.js', 'Angular', 'TypeScript', 'Tailwind CSS'],
           metrics: 'High-Performance UI · SPA / SSR',
         },
         {

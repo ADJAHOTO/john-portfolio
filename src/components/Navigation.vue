@@ -1,4 +1,11 @@
 <script setup lang="ts">
+/**
+ * @file components/Navigation.vue
+ * @description Barre de navigation flottante en capsule (Floating Pill Glassmorphism) :
+ * - Détecte automatiquement la section active au défilement (`Intersection`/offset vertical).
+ * - Affiche une ligne laser rouge de progression de lecture tout en haut de l'écran.
+ * - Intègre le sélecteur de langue FR/EN avec drapeau SVG, le switch thème sombre/clair et le menu mobile.
+ */
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
@@ -8,20 +15,24 @@ import brandLogo from '../assets/logo.svg'
 const route = useRoute()
 const { isDark, toggle } = useTheme()
 const { lang, t, toggleLang } = useI18n()
+
+// États réactifs de la barre de navigation (défilement, progression de lecture, menu mobile et section active)
 const scrolled = ref(false)
 const scrollProgress = ref(0)
 const menuOpen = ref(false)
 const activeSection = ref('')
 
+// Fonction appelée au scroll pour mettre à jour la barre de progression et détecter la section visible à l'écran
 const onScroll = () => {
   scrolled.value = window.scrollY > 30
   const docHeight = document.documentElement.scrollHeight - window.innerHeight
   scrollProgress.value = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0
 
-  // Exact same top-to-bottom order as HomeView.vue: Services -> À Propos -> Projets -> Compétences -> Parcours -> Contact
+  // Ordre exact des sections présentes de haut en bas dans HomeView.vue
   const sections = ['services', 'a-propos', 'projets', 'competences', 'parcours', 'contact']
   let current = ''
 
+  // On vérifie quelle section a franchi le tiers supérieur de la fenêtre
   for (const id of sections) {
     const el = document.getElementById(id)
     if (el) {
@@ -32,6 +43,7 @@ const onScroll = () => {
     }
   }
 
+  // Si on atteint tout en bas de la page, on force l'activation de la section Contact
   if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) {
     const contactEl = document.getElementById('contact')
     if (contactEl) {
@@ -39,6 +51,7 @@ const onScroll = () => {
     }
   }
 
+  // Tout en haut de la page, aucune sous-section n'est active (c'est le lien Accueil qui s'allume)
   if (window.scrollY < 140) {
     current = ''
   }
@@ -46,6 +59,7 @@ const onScroll = () => {
   activeSection.value = current
 }
 
+// Ajout et nettoyage de l'écouteur de scroll au cycle de vie du composant
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   setTimeout(onScroll, 100)
@@ -55,6 +69,7 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
+// On ferme automatiquement le menu mobile dès que l'utilisateur navigue vers une nouvelle route ou ancre
 watch(
   () => route.fullPath,
   () => {
@@ -62,11 +77,12 @@ watch(
   },
 )
 
+// On bloque le scroll de la page derrière le menu mobile lorsqu'il est ouvert
 watch(menuOpen, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
 })
 
-// Order matches page flow: Accueil -> Services -> À Propos -> Projets -> Compétences -> Parcours -> Certifications
+// Liste des liens de navigation générée dynamiquement selon la langue active (FR/EN)
 const links = computed(() => [
   { label: t.value.nav.home, href: '/' },
   { label: t.value.nav.services, href: '/#services' },
@@ -77,6 +93,7 @@ const links = computed(() => [
   { label: t.value.nav.certifications, href: '/certifications' },
 ])
 
+// Vérifie si un lien de la navbar doit être affiché comme actif (souligné en rouge)
 const isLinkActive = (href: string) => {
   if (href === '/') {
     return route.path === '/' && activeSection.value === ''
@@ -87,6 +104,7 @@ const isLinkActive = (href: string) => {
   return route.path === href
 }
 
+// Remonte doucement tout en haut si l'utilisateur clique sur Accueil alors qu'il est déjà sur "/"
 const scrollToTopIfHome = (href: string) => {
   if (href === '/' && route.path === '/') {
     window.scrollTo({ top: 0, behavior: 'smooth' })

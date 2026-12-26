@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/WhatsAppFab.vue
+ * @description Bouton d'action flottant (FAB) fixe en bas à droite permettant d'ouvrir
+ * instantanément une discussion WhatsApp directe.
+ */
 import { useI18n } from '../composables/useI18n'
 const { t } = useI18n()
 </script>

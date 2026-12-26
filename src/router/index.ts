@@ -1,3 +1,14 @@
+/**
+ * @file router/index.ts
+ * @description Configuration du routage SPA (Vue Router) :
+ * - `/`               : Page d'accueil complète (HomeView)
+ * - `/projects`       : Archive complète des projets (Entreprise vs Personnels, lazy-loaded)
+ * - `/certifications` : Liste des certifications professionnelles + modale des cours (lazy-loaded)
+ *
+ * Comportement du scroll :
+ * - Premier chargement / rafraîchissement (`START_LOCATION`) : démarre systématiquement en haut (`top: 0`).
+ * - Navigation interne vers une ancre (`/#services`, `/#projets`, etc.) : défilement fluide vers la section.
+ */
 import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 

@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/Services.vue
+ * @description Section interactive « Mes Spécialisations / Services » sous forme d'accordéon numéroté (01 à 05).
+ * L'élément sélectionné s'ouvre en panneau sombre à fort contraste avec ses livrables et un terminal d'architecture HUD.
+ */
 import { ref } from 'vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import { useI18n } from '../composables/useI18n'
@@ -7,17 +12,20 @@ const sectionRef = ref<HTMLElement | null>(null)
 useScrollReveal(sectionRef)
 const { t } = useI18n()
 
+// Index du service actuellement ouvert dans l'accordéon (0 par défaut, -1 si tous sont fermés)
 const activeIndex = ref<number>(0)
 
+// Fonction qui ouvre le service cliqué ou le referme si on reclique dessus
 const toggleService = (index: number) => {
   activeIndex.value = activeIndex.value === index ? -1 : index
 }
 
+// Données techniques affichées dans le petit terminal HUD à droite de chaque service ouvert
 const blueprints = [
   {
     code: 'UI.ENGINE // SPA_SSR',
-    lines: ['<RouterView transition="cyber" />', 'state: Pinia + TanStack Query', 'fps: 60 · Lighthouse: 99/100'],
-    nodes: ['Vue 3', 'React', 'TS', 'Tailwind'],
+    lines: ['<RouterView transition="cyber" />', 'frameworks: Vue 3 · React · Angular', 'fps: 60 · Lighthouse: 99/100'],
+    nodes: ['Vue 3', 'React', 'Angular', 'TS'],
   },
   {
     code: 'API.CORE // ASYNC_REST',
@@ -46,7 +54,7 @@ const blueprints = [
   <section
     ref="sectionRef"
     id="services"
-    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div class="absolute inset-0 cyber-grid opacity-50 pointer-events-none"></div>
 

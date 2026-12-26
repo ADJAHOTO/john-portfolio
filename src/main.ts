@@ -1,3 +1,9 @@
+/**
+ * @file main.ts
+ * @description Point d'entrée principal de l'application Vue 3 (Portfolio JB Dev).
+ * Initialise les styles globaux Tailwind CSS v4, Pinia, Vue Router et force le retour
+ * en haut de page (`top: 0`) à chaque rechargement initial du navigateur.
+ */
 import './assets/main.css'
 
 import { createApp } from 'vue'

@@ -1,4 +1,11 @@
 <script setup lang="ts">
+/**
+ * @file components/Preloader.vue
+ * @description Écran de chargement cinématique futuriste affiché au démarrage du portfolio :
+ * - Progression fluide de 0 à 100% pilotée par `requestAnimationFrame` avec courbe d'accélération cubique.
+ * - Anneau SVG lumineux, filigrane monumental « PORTFOLIO », égaliseur animé et télémétrie HUD.
+ * - Sortie par rideau coulissant vers le haut (`translateY(-102%)`) puis démontage du DOM.
+ */
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '../composables/useI18n'
 import brandLogo from '../assets/logo.svg'
@@ -9,10 +16,12 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
+// États réactifs pilotant le compteur (0 -> 100), l'animation de sortie et le masquage final
 const progress = ref(0)
 const isExiting = ref(false)
 const isHidden = ref(false)
 
+// Calcul géométrique de l'arc SVG pour remplir progressivement le cercle rouge selon le pourcentage
 const radius = 78
 const circumference = 2 * Math.PI * radius
 const strokeDashoffset = computed(
@@ -21,22 +30,25 @@ const strokeDashoffset = computed(
 
 let rafId = 0
 
+// Lance l'animation du compteur à l'ouverture du site et déclenche le rideau montant à 100%
 onMounted(() => {
   window.scrollTo(0, 0)
   document.body.style.overflow = 'hidden'
-  const duration = 2000 // 2.0s smooth counter 0 -> 100
+  const duration = 2000 // Durée totale du chargement en millisecondes (2s)
   const start = performance.now()
 
+  // Fonction exécutée à chaque frame (60 fps) pour faire évoluer le compteur de façon fluide
   const tick = (now: number) => {
     const elapsed = now - start
     const raw = Math.min(elapsed / duration, 1)
-    // Smooth cubic easeInOut with slight acceleration
+    // Courbe d'accélération/décélération cubique (easeInOutCubic)
     const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2
     progress.value = Math.round(eased * 100)
 
     if (raw < 1) {
       rafId = requestAnimationFrame(tick)
     } else {
+      // Une fois à 100%, on lève le rideau puis on retire complètement le preloader du DOM
       progress.value = 100
       setTimeout(() => {
         isExiting.value = true
@@ -52,6 +64,7 @@ onMounted(() => {
   rafId = requestAnimationFrame(tick)
 })
 
+// Sécurité : on annule l'animation et on rétablit le scroll si le composant est détruit
 onUnmounted(() => {
   cancelAnimationFrame(rafId)
   document.body.style.overflow = ''

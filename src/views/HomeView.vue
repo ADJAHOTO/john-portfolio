@@ -1,4 +1,10 @@
 <script setup lang="ts">
+/**
+ * @file views/HomeView.vue
+ * @description Vue principale de la page d'accueil (`/`).
+ * Assemble dans l'ordre narratif toutes les sections du portfolio, rythmées par les rubans `MarqueeRibbon` :
+ * Hero -> Marquee -> Services -> À Propos -> Projets phares -> Marquee -> Compétences -> Parcours -> Contact.
+ */
 import Hero from '../components/Hero.vue'
 import MarqueeRibbon from '../components/MarqueeRibbon.vue'
 import Services from '../components/Services.vue'

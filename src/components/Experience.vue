@@ -1,4 +1,10 @@
 <script setup lang="ts">
+/**
+ * @file components/Experience.vue
+ * @description Section « Parcours » en double colonne côte à côte :
+ * - Colonne 1 : Formation universitaire (Licence Génie Logiciel - IFRI) & Certifications professionnelles.
+ * - Colonne 2 : Timeline des expériences professionnelles en entreprise.
+ */
 import { ref, computed } from 'vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import { useI18n } from '../composables/useI18n'
@@ -7,8 +13,10 @@ const sectionRef = ref<HTMLElement | null>(null)
 useScrollReveal(sectionRef)
 const { lang, t } = useI18n()
 
+// On récupère les 3 expériences professionnelles depuis le dictionnaire de traductions
 const workItems = computed(() => t.value.experience.items.slice(0, 3))
 
+// Liste de la formation universitaire et des certifications officielles (traduites selon la langue active)
 const educationAndCerts = computed(() => [
   {
     period: '2022 - 2025',
@@ -60,7 +68,7 @@ const educationAndCerts = computed(() => [
   <section
     ref="sectionRef"
     id="parcours"
-    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div class="max-w-[1536px] mx-auto w-full relative z-10">
       <!-- Header -->

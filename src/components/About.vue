@@ -1,4 +1,11 @@
 <script setup lang="ts">
+/**
+ * @file components/About.vue
+ * @description Section « À Propos » structurée en Bento Grid futuriste :
+ * - Carte principale : parcours, vision technique et contact rapide.
+ * - Carte Credentials : synthèse cliquable des 3 certificats officiels Coursera (IBM & Microsoft).
+ * - Carte Base Location : localisation (Cotonou, Bénin · UTC+1) et disponibilité présentiel/remote.
+ */
 import { ref } from 'vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import { useI18n } from '../composables/useI18n'
@@ -12,7 +19,7 @@ const { lang, t } = useI18n()
   <section
     ref="sectionRef"
     id="a-propos"
-    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden"
+    class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden"
   >
     <div class="max-w-[1536px] mx-auto w-full relative z-10">
       <!-- Header -->

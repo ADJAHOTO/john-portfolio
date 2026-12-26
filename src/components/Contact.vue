@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/Contact.vue
+ * @description Section Contact : coordonnées directes (Email, Téléphone, WhatsApp), réseaux professionnels
+ * et formulaire de message avec état d'envoi asynchrone et confirmation visuelle.
+ */
 import { ref, reactive } from 'vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import { useI18n } from '../composables/useI18n'
@@ -7,6 +12,7 @@ const sectionRef = ref<HTMLElement | null>(null)
 useScrollReveal(sectionRef)
 const { t } = useI18n()
 
+// Objet réactif stockant les champs saisis par l'utilisateur dans le formulaire de contact
 const form = reactive({
   name: '',
   email: '',
@@ -14,22 +20,25 @@ const form = reactive({
   message: '',
 })
 
+// États gérant le chargement pendant l'envoi et l'affichage du message de confirmation
 const isSending = ref(false)
 const showSuccess = ref(false)
 
+// Fonction déclenchée à la soumission du formulaire de contact
 const handleSubmit = async () => {
   isSending.value = true
-  // Simulate API call
+  // Simulation de l'envoi du message vers le serveur
   await new Promise((resolve) => setTimeout(resolve, 1500))
   isSending.value = false
   showSuccess.value = true
 
-  // Reset form
+  // On réinitialise tous les champs du formulaire après l'envoi
   form.name = ''
   form.email = ''
   form.subject = ''
   form.message = ''
 
+  // On masque la notification de succès au bout de 5 secondes
   setTimeout(() => {
     showSuccess.value = false
   }, 5000)
@@ -37,7 +46,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <section ref="sectionRef" id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden">
+  <section ref="sectionRef" id="contact" class="scroll-mt-24 py-20 sm:py-24 px-4 sm:px-6 lg:px-12 bg-surface-2 relative overflow-hidden">
     <div class="absolute inset-0 contact-gradient pointer-events-none"></div>
 
     <div class="max-w-[1536px] w-full mx-auto relative z-10">

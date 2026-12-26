@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/LoadingOverlay.vue
+ * @description Écran de chargement intermédiaire affiché lors des transitions inter-vues
+ * pilotées par le composable `useLoader()`.
+ */
 import { useI18n } from '../composables/useI18n'
 import brandLogo from '../assets/logo.svg'
 

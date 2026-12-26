@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/MarqueeRibbon.vue
+ * @description Ruban défilant infini (Marquee) servant de transition visuelle dynamique entre les sections.
+ * Accepte `reverse` pour inverser le sens de défilement et `accent` pour basculer sur fond rouge primaire.
+ */
 import { useI18n } from '../composables/useI18n'
 
 withDefaults(

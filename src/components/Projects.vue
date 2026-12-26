@@ -1,4 +1,10 @@
 <script setup lang="ts">
+/**
+ * @file components/Projects.vue
+ * @description Vitrine des 3 projets phares sur la page d'accueil, présentés façon « Études de cas »
+ * avec disposition alternée gauche/droite, maquette de fenêtre navigateur, métadonnées structurées
+ * et bouton de navigation vers l'archive complète (`/projects`).
+ */
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useScrollReveal } from '../composables/useScrollReveal'
@@ -14,6 +20,7 @@ const { lang, t } = useI18n()
 const router = useRouter()
 const { showLoader, hideLoader } = useLoader()
 
+// Fonction qui affiche l'animation de transition puis redirige vers la page de tous les projets
 const navigateToAllProjects = () => {
   showLoader()
   setTimeout(() => {
@@ -23,6 +30,7 @@ const navigateToAllProjects = () => {
   }, 900)
 }
 
+// Liste des 3 projets phares mis en avant sous forme d'études de cas sur la page d'accueil
 const projects = computed(() => [
   {
     num: '01',
@@ -70,7 +78,7 @@ const projects = computed(() => [
   <section
     ref="sectionRef"
     id="projets"
-    class="py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
+    class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden"
   >
     <div
       class="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none"

@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file components/Footer.vue
+ * @description Pied de page global avec logo officiel `JB.`, présentation bilingue,
+ * liens rapides vers les projets phares et coordonnées de contact.
+ */
 import { useI18n } from '../composables/useI18n'
 import brandLogo from '../assets/logo.svg'
 const { lang, t } = useI18n()
